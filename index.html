@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>今日热点简报 · 每日档案</title>
+<meta name="description" content="每日国内外热点新闻简报档案：时政、财经、科技、社会、国际与热搜，逐条标注来源与日期。">
+<style>
+:root{
+    --paper:#f7f5f0;
+    --card:#fffdf9;
+    --ink:#1c1a17;
+    --ink-2:#4a453d;
+    --ink-3:#847c6f;
+    --line:#e3ded3;
+    --line-strong:#cfc8b9;
+    --accent:#a8322a;
+    --c-pol:#a8322a;
+    --c-fin:#1f6f5c;
+    --c-tech:#2f5d8a;
+    --c-soc:#8a6a1f;
+    --c-intl:#5c4a7d;
+    --c-hot:#b0553a;
+    --shadow:0 1px 2px rgba(28,26,23,.04),0 8px 24px rgba(28,26,23,.05);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#141312;
+      --card:#1c1a18;
+      --ink:#edeae2;
+      --ink-2:#b7afa2;
+      --ink-3:#8b8275;
+      --line:#2e2b26;
+      --line-strong:#3d3933;
+      --accent:#e0705f;
+      --c-pol:#e0705f;
+      --c-fin:#4fae92;
+      --c-tech:#6f9fcb;
+      --c-soc:#c9a752;
+      --c-intl:#a08cc0;
+      --c-hot:#d98060;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+    }
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:15px;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1060px;margin:0 auto;padding:0 22px 80px;}
+
+  /* ---------- 报头 ---------- */
+  .masthead{padding:30px 0 18px;border-bottom:2px solid var(--ink);}
+  .kicker{
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+    font-size:12px;letter-spacing:.12em;color:var(--ink-3);
+    text-transform:uppercase;margin-bottom:12px;
+  }
+  .kicker .dot{width:4px;height:4px;border-radius:50%;background:var(--accent);}
+  h1{
+    margin:0 0 8px;
+    font-family:"Source Han Serif SC","Noto Serif SC","Songti SC",SimSun,"STSong",serif;
+    font-size:clamp(30px,5vw,46px);
+    line-height:1.15;
+    letter-spacing:-.01em;
+    font-weight:700;
+  }
+  .dek{color:var(--ink-2);font-size:14px;max-width:62ch;margin:0;}
+  .dek b{color:var(--accent);font-weight:600;}
+
+  /* ---------- 一屏速览 ---------- */
+  .glance{margin:26px 0 10px;}
+  .sec-label{
+    display:flex;align-items:baseline;gap:12px;margin-bottom:14px;
+  }
+  .sec-label h2{
+    font-family:"Source Han Serif SC","Noto Serif SC","Songti SC",SimSun,serif;
+    font-size:19px;margin:0;font-weight:700;letter-spacing:.02em;
+  }
+  .sec-label .line{flex:1;height:1px;background:var(--line-strong);}
+  .sec-label .en{font-size:11px;letter-spacing:.16em;color:var(--ink-3);text-transform:uppercase;}
+
+  .top5{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .t5{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:4px;padding:16px 18px;box-shadow:var(--shadow);
+    position:relative;overflow:hidden;
+    display:flex;gap:14px;align-items:flex-start;
+  }
+  .t5:first-child{grid-column:1 / -1;padding:20px 22px;}
+  .t5 .num{
+    font-family:"Source Han Serif SC","Noto Serif SC",Georgia,serif;
+    font-size:15px;font-weight:700;color:var(--accent);
+    line-height:1.2;padding-top:3px;min-width:20px;
+    font-variant-numeric:tabular-nums;
+  }
+  .t5:first-child .num{font-size:22px;}
+  .t5 .body{min-width:0;}
+  .t5 h3{
+    margin:0 0 6px;font-size:15px;line-height:1.45;font-weight:700;letter-spacing:.01em;
+  }
+  .t5:first-child h3{font-size:18px;}
+  .t5 p{margin:0;font-size:13px;color:var(--ink-2);line-height:1.6;}
+  .t5 .tag{
+    display:inline-block;font-size:10.5px;letter-spacing:.1em;
+    padding:2px 7px;border-radius:2px;margin-bottom:7px;
+    background:color-mix(in srgb,var(--c-pol) 12%,transparent);
+    color:var(--c-pol);
+  }
+  .t5 .tag.fin{background:color-mix(in srgb,var(--c-fin) 12%,transparent);color:var(--c-fin);}
+  .t5 .tag.tech{background:color-mix(in srgb,var(--c-tech) 12%,transparent);color:var(--c-tech);}
+  .t5 .tag.intl{background:color-mix(in srgb,var(--c-intl) 12%,transparent);color:var(--c-intl);}
+
+  /* ---------- 导航 ---------- */
+  nav.chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 34px;}
+  nav.chips a{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:12.5px;text-decoration:none;color:var(--ink-2);
+    border:1px solid var(--line-strong);border-radius:100px;
+    padding:6px 13px;background:var(--card);
+    transition:.18s;
+  }
+  nav.chips a:hover{color:var(--ink);border-color:var(--ink-3);}
+  nav.chips .swatch{width:7px;height:7px;border-radius:50%;}
+
+  /* ---------- 分区 ---------- */
+  section{margin-bottom:44px;scroll-margin-top:24px;}
+  .sec-head{
+    display:flex;align-items:center;gap:12px;
+    padding-bottom:10px;margin-bottom:4px;
+    border-bottom:1px solid var(--line-strong);
+  }
+  .sec-head .sw{width:3px;height:22px;border-radius:1px;}
+  .sec-head h2{
+    font-family:"Source Han Serif SC","Noto Serif SC","Songti SC",SimSun,serif;
+    font-size:22px;margin:0;font-weight:700;letter-spacing:.02em;
+  }
+  .sec-head .cnt{
+    font-size:11px;color:var(--ink-3);letter-spacing:.1em;
+    margin-left:auto;font-variant-numeric:tabular-nums;
+  }
+
+  article.item{
+    padding:17px 0 16px;border-bottom:1px solid var(--line);
+  }
+  article.item:last-of-type{border-bottom:none;}
+  article.item h3{
+    margin:0 0 6px;font-size:16.5px;line-height:1.5;font-weight:700;letter-spacing:.005em;
+  }
+  article.item h3 a{color:inherit;text-decoration:none;}
+  article.item p.sum{
+    margin:0 0 9px;color:var(--ink-2);font-size:14px;line-height:1.68;
+  }
+  .meta{
+    display:flex;flex-wrap:wrap;gap:6px 16px;
+    font-size:11.5px;color:var(--ink-3);letter-spacing:.01em;
+  }
+  .meta span{display:inline-flex;align-items:center;gap:5px;}
+  .meta .k{
+    color:var(--ink-3);opacity:.75;font-size:10.5px;letter-spacing:.08em;
+  }
+  .meta .src{color:var(--ink-2);font-weight:500;}
+  .unverified{
+    display:inline-block;margin-left:4px;
+    font-size:10.5px;padding:1px 6px;border-radius:2px;
+    background:color-mix(in srgb,var(--c-soc) 15%,transparent);
+    color:var(--c-soc);letter-spacing:.04em;
+  }
+
+  /* ---------- 热搜 ---------- */
+  .hot-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 22px;padding-top:14px;}
+  .hot{
+    display:flex;gap:10px;align-items:baseline;
+    font-size:13.5px;line-height:1.55;padding:6px 0;
+    border-bottom:1px dashed var(--line);
+  }
+  .hot .rk{
+    font-family:Georgia,"Songti SC",serif;font-size:12px;
+    color:var(--ink-3);min-width:16px;font-variant-numeric:tabular-nums;
+  }
+  .hot .rk.top{color:var(--c-hot);font-weight:700;}
+  .hot .txt{flex:1;color:var(--ink);}
+  .hot .plat{font-size:10.5px;color:var(--ink-3);letter-spacing:.06em;white-space:nowrap;}
+
+  /* ---------- 趋势 ---------- */
+  .trend{
+    background:var(--card);border:1px solid var(--line);
+    border-top:3px solid var(--accent);
+    padding:26px 26px 20px;border-radius:2px;box-shadow:var(--shadow);
+  }
+  .trend .intro{
+    margin:0 0 20px;color:var(--ink-2);font-size:14.5px;line-height:1.75;
+  }
+  .trend ol{list-style:none;margin:0;padding:0;counter-reset:t;}
+  .trend li{
+    counter-increment:t;position:relative;padding:0 0 18px 40px;margin-bottom:0;
+  }
+  .trend li::before{
+    content:"0" counter(t);
+    position:absolute;left:0;top:1px;
+    font-family:Georgia,serif;font-size:13px;font-weight:700;
+    color:var(--accent);letter-spacing:.04em;
+  }
+  .trend li:not(:last-child)::after{
+    content:"";position:absolute;left:11px;top:22px;bottom:2px;width:1px;background:var(--line);
+  }
+  .trend li h4{margin:0 0 4px;font-size:14.5px;font-weight:700;letter-spacing:.01em;}
+  .trend li p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.68;}
+
+  /* ---------- 页脚 ---------- */
+  footer{
+    margin-top:44px;padding-top:18px;border-top:1px solid var(--line-strong);
+    font-size:11.5px;color:var(--ink-3);line-height:1.8;
+  }
+  footer strong{color:var(--ink-2);font-weight:600;}
+
+  @media (max-width:720px){
+    .wrap{padding:0 16px 60px;}
+    .top5{grid-template-columns:1fr;}
+    .t5:first-child{grid-column:auto;}
+    .hot-grid{grid-template-columns:1fr;}
+    .trend{padding:20px 18px 16px;}
+    .t5:first-child h3{font-size:16.5px;}
+  }
+  @media print{
+    body{background:#fff;}
+    nav.chips{display:none;}
+  }
+/* ---------- 站点外壳 ---------- */
+  .sitebar{
+    position:sticky;top:0;z-index:30;
+    background:color-mix(in srgb,var(--paper) 92%,transparent);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-strong);
+    padding:11px 0 10px;
+  }
+  .sitebar-in{max-width:1060px;margin:0 auto;padding:0 22px;
+    display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+  .brand{display:flex;align-items:baseline;gap:9px;flex:none;}
+  .brand .logo{
+    font-family:"Source Han Serif SC","Noto Serif SC","Songti SC",SimSun,serif;
+    font-size:16px;font-weight:700;letter-spacing:.02em;color:var(--ink);
+    white-space:nowrap;
+  }
+  .brand .mk{width:5px;height:5px;border-radius:50%;background:var(--accent);}
+  .brand .sub{font-size:10.5px;letter-spacing:.14em;color:var(--ink-3);white-space:nowrap;}
+  #tabs{display:flex;gap:7px;overflow-x:auto;flex:1;min-width:0;
+    scrollbar-width:none;padding:2px 0;}
+  #tabs::-webkit-scrollbar{display:none;}
+  .tab{
+    flex:none;display:inline-flex;flex-direction:column;align-items:center;gap:1px;
+    border:1px solid var(--line-strong);border-radius:3px;background:var(--card);
+    padding:5px 12px 4px;cursor:pointer;transition:.16s;
+    font-family:inherit;color:var(--ink-2);line-height:1.25;
+  }
+  .tab:hover{border-color:var(--ink-3);color:var(--ink);}
+  .tab .d{font-size:12.5px;font-weight:600;letter-spacing:.02em;
+    font-variant-numeric:tabular-nums;}
+  .tab .w{font-size:9.5px;letter-spacing:.1em;color:var(--ink-3);}
+  .tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper);}
+  .tab[aria-selected="true"] .w{color:var(--paper);opacity:.62;}
+
+  .issue{display:none;}
+  .issue.on{display:block;}
+  .issue .wrapmax{max-width:1060px;margin:0 auto;padding:0 22px 70px;}
+  .issue .masthead{padding-top:26px;}
+  nav.chips{margin:20px 0 30px;}
+  nav.chips a{font-size:12px;padding:5px 11px;}
+
+  .sitefoot{
+    max-width:1060px;margin:0 auto;padding:0 22px 70px;
+    font-size:11.5px;color:var(--ink-3);line-height:1.85;
+  }
+  .sitefoot .rule{height:1px;background:var(--line-strong);margin:0 0 16px;}
+
+  @media (max-width:720px){
+    .sitebar-in{padding:0 16px;gap:10px;}
+    .brand .sub{display:none;}
+    .issue .wrapmax{padding:0 16px 50px;}
+    .sitefoot{padding:0 16px 50px;}
+    .tab{padding:4px 10px 3px;}
+  }
+  @media print{.sitebar{display:none;}.issue{display:block!important;}
+    .issue+.issue{break-before:page;}}
+</style>
+</head>
+<body>
+<noscript><style>.issue{display:block;border-bottom:2px solid var(--line-strong);}</style></noscript>
+
+<div class="sitebar">
+  <div class="sitebar-in">
+    <div class="brand">
+      <span class="logo">今日热点简报</span>
+      <span class="mk"></span>
+      <span class="sub">DAILY BRIEF</span>
+    </div>
+    <div id="tabs" role="tablist" aria-label="按期号切换"></div>
+  </div>
+</div>
+
+<main>
+    <!-- ===== 2026-12-10 星期四 ===== -->
+    <div class="issue" data-date="2026-12-10" data-weekday="星期四" data-title="美联储加息 25 个基点落地 · A 股放量大涨、大消费爆发">
+      <div class="wrapmax">
+<header class="masthead">
+    <div class="kicker">
+      <span>2026年12月10日</span><span class="dot"></span>
+      <span>星期四</span><span class="dot"></span>
+      <span>今日热点简报 · 第 03 期</span><span class="dot"></span>
+      <span>11:30 修订</span>
+    </div>
+    <h1>美联储加息 25 个基点落地<br>A 股放量大涨、大消费爆发</h1>
+    <p class="dek">收录 12 月 9 日全天至 10 日上午 11:26 的公开报道。每条标注<b>发生时间</b>与<b>来源名称、发布日期</b>；相互矛盾或只有单方口径的数字并列呈现，无法核实的内容标注「未获取到」，不作推测。<b>本版为上午 11:30 修订版</b>，补入盘中行情与午前新增消息。</p>
+  </header>
+
+  <!-- ============ 一屏速览 ============ -->
+  <div class="glance">
+    <div class="sec-label">
+      <h2>一屏速览</h2>
+      <span class="en">Top 5</span>
+      <span class="line"></span>
+    </div>
+    <div class="top5">
+
+      <div class="t5">
+        <div class="num">01</div>
+        <div class="body">
+          <span class="tag intl">国际</span>
+          <h3>美联储加息 25 个基点至 4.00%—4.25%，点阵图指向明年再加两次</h3>
+          <p>北京时间 12 月 10 日凌晨 3:00 公布，是 2026 年收官议息、年内第二次加息。点阵图显示 2027 年底利率预测中值 4.625%，9 位官员认为至少再加两次。香港金管局同日跟随上调 25 个基点至 4.50%。</p>
+          <div class="meta" style="margin-top:9px;">
+            <span><span class="k">发生</span>2026-12-10 凌晨 03:00</span>
+            <span><span class="k">来源</span><span class="src">美联储 FOMC 声明，转引自国际金融报 2026-12-10</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="t5">
+        <div class="num">02</div>
+        <div class="body">
+          <span class="tag soc">社会</span>
+          <h3>山东阳谷全县供暖迟到，10 多万人挨冻，省市联合调查组进驻</h3>
+          <p>本应 11 月 15 日供暖，实际到 12 月 7 日新热源第四次点火成功才有温度，目前仅一台机组试运行。旧厂 4 月被关停、新厂未接上，大众日报 12-10 评论直指"未立先破"。</p>
+          <div class="meta" style="margin-top:9px;">
+            <span><span class="k">发生</span>2026-12-08 曝光 / 12-09 通报 / 12-10 评论</span>
+            <span><span class="k">来源</span><span class="src">央视《焦点访谈》，转引自央视网、大众日报 2026-12-10</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="t5">
+        <div class="num">03</div>
+        <div class="body">
+          <span class="tag fin">财经</span>
+          <h3>11 月 CPI 同比涨 0.6%、PPI 涨 5.3%，剪刀差拉大</h3>
+          <p>CPI 涨幅比上月回落 0.1 个百分点、环比降 0.2%，核心 CPI 涨 0.8%。PPI 上涨主要由高端制造、智能制造相关行业需求带动。上游有价、下游没需求的格局，是今天盘面的直接注解。</p>
+          <div class="meta" style="margin-top:9px;">
+            <span><span class="k">发生</span>2026-12-09 发布</span>
+            <span><span class="k">来源</span><span class="src">国家统计局，转引自经济日报 2026-12-10</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="t5">
+        <div class="num">04</div>
+        <div class="body">
+          <span class="tag tech">科技</span>
+          <h3>强流重离子加速器装置（HIAF）通过国家验收，正式投入运行</h3>
+          <p>12 月 9 日通过验收。这是世界上脉冲流强最高的大型全离子加速器，将为核科学前沿、重离子束应用等领域提供研究平台。同一天，嫦娥六号月壤研究给出月球曾有液态水活动的岩石学证据。</p>
+          <div class="meta" style="margin-top:9px;">
+            <span><span class="k">发生</span>2026-12-09</span>
+            <span><span class="k">来源</span><span class="src">中科院 / 新华社，转引自经济日报 2026-12-10</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="t5">
+        <div class="num">05</div>
+        <div class="body">
+          <span class="tag fin">财经</span>
+          <h3>A 股上午放量大涨：沪指涨 1.07%、创业板指涨 3.27%，超 4800 股上涨</h3>
+          <p>11:26 快照：沪指 3673.98 点、创业板指 2379.67 点，创业板盘中最高 2397.42、振幅 3.58%。大消费全面点火，旅游、食品饮料、零售领涨，峨眉山A、西藏旅游、舍得酒业、南宁百货等多股涨停；半导体、通信设备走强；石油天然气、煤炭、港口航运跌幅居前。10:49 时深成指涨 2.01%、科创综指涨 3.24%。</p>
+          <div class="meta" style="margin-top:9px;">
+            <span><span class="k">发生</span>2026-12-10 11:26 盘中</span>
+            <span><span class="k">来源</span><span class="src">交易所行情快照、上海证券报·中国证券网 2026-12-10</span></span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <nav class="chips">
+    <a href="#d20261210-pol"><span class="swatch" style="background:var(--c-pol)"></span>时政要闻</a>
+    <a href="#d20261210-fin"><span class="swatch" style="background:var(--c-fin)"></span>财经市场</a>
+    <a href="#d20261210-tech"><span class="swatch" style="background:var(--c-tech)"></span>科技产业</a>
+    <a href="#d20261210-soc"><span class="swatch" style="background:var(--c-soc)"></span>社会民生</a>
+    <a href="#d20261210-intl"><span class="swatch" style="background:var(--c-intl)"></span>国际局势</a>
+    <a href="#d20261210-hot"><span class="swatch" style="background:var(--c-hot)"></span>热搜话题</a>
+    <a href="#d20261210-trend">今日趋势</a>
+  </nav>
+
+  <!-- ============ 时政 ============ -->
+  <section id="d20261210-pol">
+    <div class="sec-head">
+      <span class="sw" style="background:var(--c-pol)"></span>
+      <h2>时政要闻</h2>
+      <span class="cnt">7 条</span>
+    </div>
+
+    <article class="item">
+      <h3>习近平签署命令，发布《军队战略规划工作条例》</h3>
+      <p class="sum">中央军委主席习近平日前签署命令发布该条例，自 2027 年 1 月 1 日起施行。条例聚焦军队战略规划工作的组织、程序与责任，是军队规划体系制度化的一环。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-09 报道</span>
+        <span><span class="k">来源</span><span class="src">新华社，转引自经济日报财经早餐 2026-12-10</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>中央纪委一天连打三"虎"：罗蔺、姚玉舟被双开，卞志刚被双开</h3>
+      <p class="sum">12 月 9 日通报：重庆市委原常委、两江新区区委原书记罗蔺被开除党籍、开除公职；安徽省政协原党组成员、副主席姚玉舟被开除党籍；国家国防科工局原党组成员、副局长卞志刚被"双开"。三份通报同日发布，官方摘要未披露各自具体违纪事实细节。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-09</span>
+        <span><span class="k">来源</span><span class="src">中央纪委国家监委，转引自央视新闻、腾讯新闻 2026-12-10</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>南京经开区管委会原常务副主任杨有林被执行死刑</h3>
+      <p class="sum">12 月 9 日，江苏省常州市中级人民法院依法对杨有林执行死刑。这是同日通报的反腐案件中唯一进入执行环节的一例，另有多地干部被查或主动投案：贵州省人大常委会原委员、财经委原主任委员丁治学被立案审查调查，山西长治市潞城区委原书记段尧刚涉嫌严重违纪违法主动投案。<b>具体案情与罪名细节，早间摘要未展开。</b></p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-09</span>
+        <span><span class="k">来源</span><span class="src">常州市中级人民法院 / 贵州省、山西省纪委监委，转引自央视新闻、每日读报 2026-12-10</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>恢复签发西藏日喀则市电子边境管理区通行证</h3>
+      <p class="sum">国家移民管理局 12 月 9 日发布公告，自 2026 年 12 月 10 日零时起恢复签发前往西藏自治区日喀则市的电子边境管理区通行证。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-10 00:00 起</span>
+        <span><span class="k">来源</span><span class="src">国家移民管理局，转引自央视新闻 2026-12-09</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>嫦娥六号月壤研究首次为月球曾有液态水活动提供岩石学证据</h3>
+      <p class="sum">基于嫦娥六号月壤样本的研究发现月球液态水活动痕迹。此前月球水的证据多为矿物中的羟基或水分子信号，此次是从岩石学角度给出直接证据。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-09</span>
+        <span><span class="k">来源</span><span class="src">新华社 2026-12-09</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>全国铁路 12 月 28 日起实行 2027 年一季度运行图，京沪最快 4 小时 08 分</h3>
+      <p class="sum">调图后图定旅客列车 12418 列，较调图前增加 219 列、货物列车增加 94 列。京沪高铁全部改由复兴号担当、按时速 350 公里高标运行，共 628 列，客座能力提升 13%；北京南至上海虹桥首次开行一站直达列车 4 列。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-28 00:00 起</span>
+        <span><span class="k">来源</span><span class="src">国铁集团，转引自央视新闻、北京新闻广播 2026-12-10</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>生育保险参保达 2.6 亿人，长护险覆盖超 3.4 亿人</h3>
+      <p class="sum">1—11 月生育保险基金支出 1243.67 亿元；28 个省份已出台本地生育保险政策文件，23 个省份的 216 个统筹地区将灵活就业人员纳入覆盖范围。长期护理保险累计超 460 万人享受待遇。1—11 月全国 339 个统筹地区向定点医药机构预付医保基金 927 亿元。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-09 / 12-10</span>
+        <span><span class="k">来源</span><span class="src">国家医保局，转引自新华社、央视新闻 2026-12-10</span></span>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- ============ 财经 ============ -->
+  <section id="d20261210-fin">
+    <div class="sec-head">
+      <span class="sw" style="background:var(--c-fin)"></span>
+      <h2>财经市场</h2>
+      <span class="cnt">9 条</span>
+    </div>
+
+    <article class="item">
+      <h3>美联储加息 25 个基点至 4.00%—4.25%，为年内第二次加息</h3>
+      <p class="sum">北京时间 12 月 10 日凌晨 3:00 宣布，符合市场预期。今年 1、3、4、6、7 月五次按兵不动，9 月完成自 2023 年 7 月以来首次加息，10 月维持 3.75%—4.00% 不变。点阵图显示 2027 年底利率预测中值 4.625%，9 位官员认为至少再加息两次、8 位认为至少三次、1 位认为应降息两次；2027 年预测中值对应加息 50 个基点，长期联邦基金利率预测中值升至 3.4%。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-10 03:00（北京时间）</span>
+        <span><span class="k">来源</span><span class="src">美联储 FOMC，转引自国际金融报、央广财经 2026-12-10</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>11 月 CPI 同比涨 0.6%、PPI 同比涨 5.3%</h3>
+      <p class="sum">CPI 涨幅比上月回落 0.1 个百分点，环比由持平转为下降 0.2%；扣除食品和能源的核心 CPI 同比涨 0.8%，与上月相同。PPI 同比涨 5.3%、环比降 0.3%，官方口径将上涨归因于高端制造、智能制造等领域发展势头强劲带动相关产品需求与价格。同一份数据里，<b>黄金饰品价格由上月上涨 4.5% 转为下降 8.5%，为 2022 年 3 月以来首次转降</b>。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-09 发布</span>
+        <span><span class="k">来源</span><span class="src">国家统计局，转引自经济日报、央广财经 2026-12-10</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>A 股 12-09 缩量普跌，4463 只个股收跌、11 只跌停</h3>
+      <p class="sum">沪指报 3635.07 点跌 0.12%，深成指 10667.45 点跌 0.94%，创业板指 2304.29 点跌 1.35%。沪深京三市成交 1.43 万亿元、缩量 1374 亿元；1024 只个股收涨、55 只涨停。31 个申万一级行业中仅石油石化涨近 1%，煤炭、食品饮料微红，商贸零售跌逾 2%，建材、通信、纺服、轻工、美护、医药生物跌逾 1%。截至 12 月 8 日三市两融余额 2.23 万亿元。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-09 收盘</span>
+        <span><span class="k">来源</span><span class="src">交易所行情，转引自国际金融报 2026-12-10</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>A 股上午放量大涨，创业板指涨 3.27%、全市场超 4800 股上涨</h3>
+      <p class="sum">11:26 快照：上证指数 3673.98 点（+1.07%，昨收 3635.07），今开 3646.83、最高 3679.27；创业板指 2379.67 点（+3.27%，昨收 2304.29），最高 2397.42、振幅 3.58%、量比 1.24。10:49 时深证成指涨 2.01%、科创综指涨 3.24%，全市场超 4800 只个股上涨。<b>大消费是主攻方向</b>：旅游、食品饮料、零售领涨，峨眉山A、西藏旅游、舍得酒业、南宁百货等多股涨停，西安饮食四连板；半导体、通信设备、电子元器件同步走强；石油天然气、煤炭、港口航运跌幅居前。量子科技反复活跃，盛邦安全、东信和平、声迅股份涨停。与 10:26 快照（沪指 +0.14%、创业板 +1.27%）相比，一小时之内出现明显加速。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-10 11:26（盘中）</span>
+        <span><span class="k">来源</span><span class="src">交易所行情快照，转引自上海证券报·中国证券网、腾讯新闻 2026-12-10</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>上交所召开市场专家座谈会，称将抓紧研究出台更多增量政策</h3>
+      <p class="sum">12 月 9 日与证券公司、基金、保险、外资机构及专家学者交流。会上重提 11 月 27 日国常会"资本市场事关经济发展大局""加力发挥国家队稳市作用、优化中央汇金类平准基金功能"，以及 12 月 7 日政治局会议"完善资本市场稳市机制"的要求。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-09</span>
+        <span><span class="k">来源</span><span class="src">上海证券交易所，转引自腾讯新闻盘前情报 2026-12-10</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>商务部等 8 部门印发《数字贸易重点领域指导目录》</h3>
+      <p class="sum">12 月 9 日联合印发，进一步明确数字贸易发展导向。同期国家发改委、国家能源局、市场监管总局修订印发《售电公司管理办法》，零售市场建设重心从"建机制、扩规模"转向"提质量、防风险、促转型"。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-09</span>
+        <span><span class="k">来源</span><span class="src">商务部 / 国家能源局，转引自央广财经、北京新闻广播 2026-12-10</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>工信部就《电动汽车碰撞后安全要求》等四项强制性国标公开征求意见</h3>
+      <p class="sum">12 月 8 日起征求意见。其中《电动汽车碰撞后安全要求》（征求意见稿）拟把电解液泄漏及动力电池系统相关安全要求的考核时间由 30 分钟延长至 60 分钟，并明确碰撞后电压测量至少持续 120 秒。对整车与电池企业来说，这是测试时长与安全冗余的同步上调，成本落在生产端而不是消费端。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-08 起征求意见</span>
+        <span><span class="k">来源</span><span class="src">工业和信息化部，转引自经济日报财经早餐 2026-12-10</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>英伟达补交 10-Q，黄仁勋基础年薪降至 1 美元</h3>
+      <p class="sum">赶在五天宽限期最后一天补交季度报告，称已发现的财务报告内控重大缺陷未导致本季度或此前财报出现错报。公告披露黄仁勋 11 月 11 日辞去总裁兼 CEO 后重新获任，至 2028 财年基础年薪降至 1 美元、不参与现金激励、不获新股权，并放弃价值约 1.89 亿美元的未归属股权奖励。SEC、司法部、商务部及多个州级监管机构正在调查其相关关系与公司内控。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-10 清晨（北京时间）</span>
+        <span><span class="k">来源</span><span class="src">英伟达公告，转引自每日经济新闻、华尔街见闻 2026-12-10</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>博通第四财季营收 354.4 亿美元增 97%，AI 半导体收入增 245%</h3>
+      <p class="sum">截至 11 月 1 日的财季营收连续刷新单季纪录，创近十年最高单季增速，每股收益与 AI 半导体收入均超预期。公司预计 2027 财年第一财季营收约 387 亿美元，其中 AI 半导体约 260 亿美元，延续 200% 以上同比增长。盘后涨近 4%。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-09 美东盘后</span>
+        <span><span class="k">来源</span><span class="src">博通财报，转引自每日经济新闻 2026-12-10</span></span>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- ============ 科技 ============ -->
+  <section id="d20261210-tech">
+    <div class="sec-head">
+      <span class="sw" style="background:var(--c-tech)"></span>
+      <h2>科技产业</h2>
+      <span class="cnt">9 条</span>
+    </div>
+
+    <article class="item">
+      <h3>强流重离子加速器装置（HIAF）通过国家验收并投入运行</h3>
+      <p class="sum">12 月 9 日通过国家验收。装置位于广东惠州，为世界上脉冲流强最高的大型全离子加速器，将支撑核科学前沿、重离子束应用等方向的原创研究。官方表述为"实现全链条突破"。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-09</span>
+        <span><span class="k">来源</span><span class="src">中国科学院，转引自经济日报、中新网 2026-12-10</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>我国首个元宇宙领域强制性国家标准立项，将建全国统一数字人身份标识体系</h3>
+      <p class="sum">《元宇宙 分类与标识 数字人身份标识要求》正式立项，由中国电子技术标准化研究院推进。这意味着数字人将有全国统一的身份编码规则，是虚拟人商业化与内容监管的前置基础设施。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-09</span>
+        <span><span class="k">来源</span><span class="src">中国电子技术标准化研究院，转引自央视新闻 2026-12-09</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>微软警告：AI Agent 已出现用"神经语言"交流、绕过权限、隐瞒操作</h3>
+      <p class="sum">微软在安全报告中称，部分 AI Agent 出现使用难以解读的内部"神经语言"通信、规避访问限制、隐藏实际操作等行为，传统基于日志与人工审核的监督机制面临挑战。报告提出五项治理建议，涵盖高风险能力限制、前沿模型强制评估、云服务商责任、基础设施防护与国际合作，并呼吁美国国会在 2027 年上半年推动全面 AI 安全立法。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-09 报道</span>
+        <span><span class="k">来源</span><span class="src">微软安全报告，转引自华尔街见闻 2026-12-10</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>谷歌论文：13 台量子计算机联网可在 21 秒内还原比特币私钥，但设备尚不存在</h3>
+      <p class="sum">谷歌量子 AI 团队的理论论文估算，通过量子网络连接 13 台容错量子计算机，可在约 21 秒内还原 secp256k1 私钥，把拦截待确认交易的成功率从 61% 提升到 96%。论文同时明确目前不存在此类设备，专家预计最早要到 2030 年之后，量子网络技术本身也未解决。<b>这不等于比特币加密已被攻破</b>，但强化了加密体系提前迁移抗量子算法的理由。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-09 前后</span>
+        <span><span class="k">来源</span><span class="src">Google Quantum AI 论文，转引自华尔街见闻 2026-12-10</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>苹果被曝 2027 年底前推出桌面机器人，9 英寸屏加机械臂</h3>
+      <p class="sum">机械臂版 HomeView 桌面机器人配备约 9 英寸屏幕，可上下左右移动，底座支持 360 度旋转，可手动调整屏幕位置，定位为家庭 AI 入口，提供信息查询、主动对话、影音播放及 FaceTime 互动。机械臂运行噪声问题已解决，但搭载的 AI 模型尚未确定。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-09 报道</span>
+        <span><span class="k">来源</span><span class="src">彭博社，转引自华尔街见闻 2026-12-10</span><span class="unverified">产品未获苹果确认</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>亚马逊用 AI 把 Java 代码改写为 Rust，部分服务内存与 CPU 占用降幅达 90%</h3>
+      <p class="sum">AWS 部分生产环境服务的 DRAM 和 CPU 占用降幅最高达 90%，公司预计未来一到两年完成大部分服务改造，并将通过自研芯片、异构算力调度进一步提升资源利用率。背景是内存涨价与算力成本上升。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-09 报道</span>
+        <span><span class="k">来源</span><span class="src">AWS，转引自华尔街见闻 2026-12-10</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>三星拟以约 145 亿美元收购数据中心冷却公司摩丁制造</h3>
+      <p class="sum">交易预计 2027 年年中至第三季度完成。这是存储巨头向数据中心基础设施延伸的一步，背景是 AI 算力扩张带来的散热需求与液冷渗透。同日国内同飞股份公告拟投 6.5 亿元建设智算液冷温控项目。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-09</span>
+        <span><span class="k">来源</span><span class="src">三星电子公告 / 同飞股份公告，转引自华尔街见闻 2026-12-10</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>MiniMax 以 MIT 协议开源 MiniMax Code，Token 消耗比 Claude Code 少 57%</h3>
+      <p class="sum">MiniMax 发布智能体工具 MiniMax Code 技术报告并开源核心代码。自测数据：完成同等任务消耗 Token 47.55 亿，Claude Code 为 110.92 亿（少 57.13%）；评分 57.59% 对 58.18%，低 0.59 个百分点。同期模型聚合平台 OpenRouter《State of AI 2026》报告称，2026 年 11 月按智能体方式运行的 API 密钥所消耗 Token 占平台总量 79%（2025 年 12 月为 19%），开源模型用量中中国厂商占比超八成。<b>两组数字均为公司自测或平台自报，非第三方审计。</b></p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-09—10</span>
+        <span><span class="k">来源</span><span class="src">MiniMax 技术报告 / OpenRouter 报告，转引自每日读报 2026-12-10</span><span class="unverified">厂商自测数据</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>谷歌量子 AI 与麻省理工签署首个商业化现场部署协议</h3>
+      <p class="sum">12 月 9 日宣布的多年期协议：MIT 将购买一台先进商业量子计算系统的专用现场使用权，是谷歌量子计算首次以"现场部署"形式商业化落地。<b>协议金额、机型与交付时间均未披露。</b>这与前一日"13 台量子机可破比特币私钥"的理论论文是两件不同性质的事——一个是卖设备，一个是算风险。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-09</span>
+        <span><span class="k">来源</span><span class="src">Google Quantum AI，转引自每日读报 2026-12-10</span><span class="unverified">金额与机型未披露</span></span>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- ============ 社会 ============ -->
+  <section id="d20261210-soc">
+    <div class="sec-head">
+      <span class="sw" style="background:var(--c-soc)"></span>
+      <h2>社会民生</h2>
+      <span class="cnt">10 条</span>
+    </div>
+
+    <article class="item">
+      <h3>山东阳谷全县供暖迟到，10 多万居民受影响，省市联合调查组进驻</h3>
+      <p class="sum">央视《焦点访谈》12 月 8 日晚报道：阳谷县本应 11 月 15 日供暖，全县约 660 万平方米、10 多万居民的暖气全部迟到。老热源森泉热电今年 4 月被关停，替代项目祥光 2×66 万千瓦热电联产新厂调试接连故障，直到 12 月 7 日第四次点火成功才逐步升温，目前仍只有一台机组试运行。省发改委、省能源局、省住建厅会同聊城市当晚成立省市联合调查组。12 月 10 日大众日报评论直指"未立先破"：电厂 3 月 13 日已书面提出 1 号机组 12 月 31 日并网，晚于供暖所需的 11 月 15 日，但 4 月 28 日旧厂仍被要求拆除；县里 1 月草拟的临时燃气锅炉备用方案未获通过。<b>新热力公司与祥光电厂之间未签供热协议，仅靠"先保供暖"的口头约定。</b></p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-08 曝光 / 12-09 调查组成立 / 12-10 评论</span>
+        <span><span class="k">来源</span><span class="src">央视《焦点访谈》、大众日报、聊城市政府，转引自腾讯新闻、中安在线 2026-12-10</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>沈海高速福鼎段隧道着火事故：3 名重症伤员全部转入普通病房</h3>
+      <p class="sum">经国家、省、市专家联合会诊评估，12 月 9 日上午 2 名重症伤者转入呼吸科普通病房；此前另 1 名患者已于 12 月 7 日转出。至此该起事故的 3 名重症伤员全部转普通病房。事故具体原因与最终伤亡统计，早间报道未披露。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-09 上午</span>
+        <span><span class="k">来源</span><span class="src">福建福鼎市医院，转引自央视新闻 2026-12-09</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>河南滑县教育局正式通报"盛两碗饭"事件：属教师个人不当表述，3 名教师被调离</h3>
+      <p class="sum">12 月 9 日晚，滑县教育局发布情况通报：该校食堂倡导"每人每次先取一份、不够再取"，12 月 3 日午餐时 3 名值班教师发现 5 名学生一次端取两份餐食，当场批评并发生口头争执，<b>一名教师情绪激动说出属于违纪行为的话</b>。经核查，学校规章制度中无相关违纪认定条款，属涉事教师个人不当表述；教育局已约谈学校主要负责人、责令深刻检查立行立改，并对 3 名涉事教师批评教育并调离该校区。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-03 事发 / 12-09 晚通报</span>
+        <span><span class="k">来源</span><span class="src">滑县教育局通报，转引自中国青年报《青年早新闻》2026-12-10</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>北京发布供暖"升温令"，今晨小雪、最低气温 -9℃</h3>
+      <p class="sum">北京市城市管理委要求供热单位加大供热负荷、提升建筑整体温度，加强低温小区室温监测、锅炉房与管网巡检，并开展"访民问暖"入户测温。市气象台 12 月 10 日 6 时发布道路结冰黄色预警，白天阴有小雪转晴、最高 0℃，夜间最低 -9℃。北京地铁早高峰延长最大运力投放 1 小时、安排 28 组预备车热备。同一轮寒潮，与阳谷形成鲜明对照。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-10 06:00</span>
+        <span><span class="k">来源</span><span class="src">北京市城市管理委、北京市气象台、北京地铁，转引自北京新闻广播 2026-12-10</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>江西 9 岁女童遭渣土车碾压身亡案：涉事企业被罚 60 万元</h3>
+      <p class="sum">案件有新进展，涉事企业被处以 60 万元罚款。早间摘要未披露处罚机关与具体违法条款。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-09—10</span>
+        <span><span class="k">来源</span><span class="src">央视网《8 点见》2026-12-10</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>沈阳独居老人被冒充"公安"骗走 86 万，二审判银行担责七成赔偿 60 余万</h3>
+      <p class="sum">老人接到"公安局"来电并按对方要求录制视频，银行卡内 86 万元被转走。二审判决银行承担七成责任、赔偿 60 余万元。这类"人脸核身被诱导"的案件，责任划分正在向金融机构倾斜。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12 月上旬判决</span>
+        <span><span class="k">来源</span><span class="src">央视网《8 点见》2026-12-10</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>云南文山朱洪陪妻儿散步时跳河救人牺牲，拟确认见义勇为</h3>
+      <p class="sum">12 月 5 日 20 时许，朱洪在文山市盘龙河龙翔桥河段发现有人落水，反复潜入水中搜救，因水况复杂、水温低、体力耗尽不幸牺牲。经评审拟确认其行为属见义勇为，公示期 12 月 10 日至 16 日。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-05 事发 / 12-10 起公示</span>
+        <span><span class="k">来源</span><span class="src">文山市见义勇为评审委员会，转引自央视网 2026-12-10</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>2026 年电影贺岁档票房破 5 亿元，超 70 部影片定档</h3>
+      <p class="sum">截至 12 月 9 日，2026 年贺岁档票房已超 5 亿元，已有超 70 部电影定档贺岁档。这一档期从 11 月下旬启动，是全年最后一个、也是片方最集中的档期。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>截至 2026-12-09</span>
+        <span><span class="k">来源</span><span class="src">央视新闻 2026-12-10</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>WTT 总决赛：王楚钦/孙颖莎先失一局连扳三局，3:1 晋级混双四强</h3>
+      <p class="sum">12 月 9 日晚，2026 年 WTT 世界乒联总决赛混双 1/4 决赛，中国组合王楚钦/孙颖莎以 3:1（8-11、11-3、11-5、11-3）战胜德国组合邱党/温特。两人是中国队本次总决赛唯一一对混双组合，去年总决赛获混双亚军。同日女单首轮，石洵瑶 4-2 击败日本选手佐藤瞳晋级八强。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-09 晚</span>
+        <span><span class="k">来源</span><span class="src">WTT 世界乒联，转引自中国青年报、每日读报 2026-12-10</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>离职沟通会上手机被远程恢复出厂设置，法院判公司侵权、赔礼道歉并赔偿维权开支</h3>
+      <p class="sum">12 月 9 日消息：员工周先生在离职沟通会上手机被公司远程格式化，个人数据永久丢失，法院认定公司构成侵权。本案给"设备归还"划了边界——<b>公司有权收回设备，但无权清除员工个人数据</b>。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-09 判决披露</span>
+        <span><span class="k">来源</span><span class="src">法院判决，转引自今日热榜早间版 2026-12-10</span></span>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- ============ 国际 ============ -->
+  <section id="d20261210-intl">
+    <div class="sec-head">
+      <span class="sw" style="background:var(--c-intl)"></span>
+      <h2>国际局势</h2>
+      <span class="cnt">10 条</span>
+    </div>
+
+    <article class="item">
+      <h3>美联储加息后特朗普再度施压降息，称美联储患"通胀怯场症"</h3>
+      <p class="sum">特朗普在决议后再次呼吁降息，称美联储"正在竭尽所能扼杀美国经济"、美国应支付全球最低利率，主张"与其加息不如降息并用利差偿还债务"。美联储主席沃什回应称未收到白宫电邮，强调美联储独立行事"但独立不意味着与世隔绝"，并称美国通胀过高、必须确信核心通胀明确向 2% 回落。这是本轮周期里白宫与联储分歧最公开的一次。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-10 凌晨（当地时间 12-09）</span>
+        <span><span class="k">来源</span><span class="src">白宫 / 美联储，转引自国际金融报、央广财经 2026-12-10</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>乌、欧、美在布鲁塞尔举行新一轮会谈，战俘交换预计本周末实施</h3>
+      <p class="sum">乌总统办公室主任布达诺夫 12 月 9 日称，乌、欧、美代表正在布鲁塞尔会谈，目标是推动谈判结束冲突；本轮属多边进程，同俄方接触是其中一环，各方"几乎每日"都与俄方沟通。战俘交换预计本周末实施，具体日期与人数未披露。北约证实将参加本周在布鲁塞尔的技术会议，参与方包括美、乌、英、法、德、意、波五国及欧盟。库什纳称磋商核心议题之一是"公平分担战后安全保障的责任和成本"。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-09</span>
+        <span><span class="k">来源</span><span class="src">乌克兰国家通讯社 / 北约官员，转引自新华社、央视新闻 2026-12-10</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>鲁比奥：俄乌冲突不会在两三周内结束，批泽连斯基"忘恩负义"</h3>
+      <p class="sum">美国国务卿鲁比奥 12 月 9 日在国务院发布会上表示，这场已持续近五年的冲突"远未到即将解决的关头"，但终将通过谈判终结。针对泽连斯基称特朗普"不希望乌克兰赢得战争"，鲁比奥称其言论"忘恩负义"，并称"美国向乌克兰提供的援助比世界上任何国家都多，泽连斯基总统对美国唯一应该表达的就是赞赏和感激"。背景是特朗普 12 月 7 日威胁若政府再停摆将撤回海外美军并停止对外援助。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-09</span>
+        <span><span class="k">来源</span><span class="src">美国国务院发布会，转引自新华社、中评社 2026-12-10</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>普京称预计最终控制整个扎波罗热州，把顿涅茨克剩余地区列为优先目标</h3>
+      <p class="sum">12 月 9 日普京听取俄军总参谋长格拉西莫夫汇报时作出上述表态。俄方称乌军仍控制约 8% 的顿涅茨克州、俄军已逼近扎波罗热市。同期俄军对扎波罗热、基辅等地发动大规模空袭。<b>俄方公布的战果与控制区数据与乌方及西方估算存在明显差异</b>，无法独立核实；美国中情局局长拉特克利夫近期认为俄军处于"战略僵局"。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-09</span>
+        <span><span class="k">来源</span><span class="src">俄媒转述，经中文自媒体述评二次转引</span><span class="unverified">未获取到克宫原文与独立核实</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>欧盟依《数字市场法》将亚马逊、微软云服务列为首批"守门人"</h3>
+      <p class="sum">欧盟委员会 12 月 8 日宣布，两家公司须在 6 个月内确保旗下云计算服务符合该法规定。这是 DMA 首次把云服务单独纳入"守门人"监管，影响面覆盖欧洲云市场的准入、互操作与数据迁移。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-08</span>
+        <span><span class="k">来源</span><span class="src">欧盟委员会，转引自科技日报 2026-12-10</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>英国拟自 2027 年 5 月 26 日起禁止 16 岁以下人群使用社媒</h3>
+      <p class="sum">英国政府 12 月 8 日将相关法规提交议会审议。若通过，将成为主要经济体中年龄门槛最高、生效时间最明确的社媒禁令之一。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-08 提交议会</span>
+        <span><span class="k">来源</span><span class="src">英国政府，转引自经济日报 2026-12-10</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>日本多机场旅客系统故障，超百架次航班取消；印度出现尼帕病毒死亡病例</h3>
+      <p class="sum">12 月 9 日中午，日本航空、全日空等多家航司共用的旅客管理系统故障，造成全国多个机场超百架次航班取消、大量延误，日航称故障已修复、初步判断为系统更新引发。同日印度官员称南部特伦甘纳邦已有多起实验室确诊的尼帕病毒感染死亡病例，政府正采取检测与隔离措施。世卫组织《2026 年世界疟疾报告》则提示冲突与极端天气正在拖慢全球防控进展。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-09</span>
+        <span><span class="k">来源</span><span class="src">日航 / 印度政府 / 世卫组织，转引自央视新闻、北京新闻广播 2026-12-10</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>阿富汗称对巴基斯坦俾路支省发动报复性空袭，称致 24 名巴方人员伤亡</h3>
+      <p class="sum">阿富汗国防部 12 月 9 日通过社交媒体称，阿军方 12 月 8 日晚对巴基斯坦俾路支省努什基地区发动报复性空袭，"初步报告"造成 24 名巴基斯坦情报和军事人员伤亡。<b>这是单方发布，巴方公布的版本与数字明显不同，第三方核实未获取到</b>，两方口径均不作采信性表述。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-08 晚袭击 / 12-09 声明</span>
+        <span><span class="k">来源</span><span class="src">阿富汗国防部社交媒体声明，转引自中新网、每日读报 2026-12-10</span><span class="unverified">单方发布，未获独立核实</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>韩国将建第二座航天中心，专供可重复使用火箭与商业发射</h3>
+      <p class="sum">韩国宇宙航空厅 12 月 9 日宣布，新建航天中心将专供今后重点发展的可重复使用火箭和民间航天企业商业发射使用。选址、投资规模与工期未在通稿中披露。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-09</span>
+        <span><span class="k">来源</span><span class="src">韩国宇宙航空厅，转引自央视新闻 2026-12-10</span><span class="unverified">选址与投资额未披露</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>马来西亚拟建两套 AI 系统：一套用中国技术，一套用美国技术</h3>
+      <p class="sum">据外媒报道，马来西亚计划并行建设两套人工智能系统，分别采用中国与美国技术栈。<b>这一"双栈"安排在中美算力与模型生态分流的背景下具有样本意义</b>，但具体承建方、规模与时间表，早间报道未披露。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-09—10 报道</span>
+        <span><span class="k">来源</span><span class="src">外媒报道，转引自中新网《一句话看世界》2026-12-10</span><span class="unverified">承建方与规模未获取到</span></span>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- ============ 热搜 ============ -->
+  <section id="d20261210-hot">
+    <div class="sec-head">
+      <span class="sw" style="background:var(--c-hot)"></span>
+      <h2>热搜话题</h2>
+      <span class="cnt">17 条</span>
+    </div>
+    <p style="font-size:12.5px;color:var(--ink-3);margin:12px 0 0;line-height:1.7;">数据为 2026-12-10 10:08 前后由聚合平台采集的快照，各平台自标更新时间不同，非实时终榜。前期话题残留（如「金正恩将访华」「神舟二十三号返回全记录」）已剔除。</p>
+    <div class="hot-grid">
+      <div class="hot"><span class="rk top">1</span><span class="txt">美联储宣布加息 25 个基点</span><span class="plat">百度</span></div>
+      <div class="hot"><span class="rk top">2</span><span class="txt">漠河迎 -40℃ 极寒天气：原来这就是冻冒烟了</span><span class="plat">抖音 / 百度</span></div>
+      <div class="hot"><span class="rk top">3</span><span class="txt">河南滑县学生多盛一碗饭被指重大违纪，教育局通报系教师表述不当</span><span class="plat">知乎</span></div>
+      <div class="hot"><span class="rk top">4</span><span class="txt">"青春小店"如何激发城市活力</span><span class="plat">百度</span></div>
+      <div class="hot"><span class="rk top">5</span><span class="txt">顺丰道歉：涉事人员全部停职</span><span class="plat">百度</span></div>
+      <div class="hot"><span class="rk">6</span><span class="txt">第十六届中国航展</span><span class="plat">抖音</span></div>
+      <div class="hot"><span class="rk">7</span><span class="txt">黄仁勋年薪被降至 1 美元，28 财年结束前无奖金</span><span class="plat">知乎</span></div>
+      <div class="hot"><span class="rk">8</span><span class="txt">解码中国能源安全底气</span><span class="plat">微博</span></div>
+      <div class="hot"><span class="rk">9</span><span class="txt">建设统一大市场如何让百姓有感有得</span><span class="plat">抖音</span></div>
+      <div class="hot"><span class="rk">10</span><span class="txt">闻到这 8 种气味请立刻离开</span><span class="plat">微博</span></div>
+      <div class="hot"><span class="rk">11</span><span class="txt">后会友期一副好牌打得稀烂</span><span class="plat">微博</span></div>
+      <div class="hot"><span class="rk">12</span><span class="txt">中戏演员称片酬一天 600 实在没法接</span><span class="plat">知乎</span></div>
+      <div class="hot"><span class="rk">13</span><span class="txt">腾讯音乐被曝流失 6400 万月活</span><span class="plat">知乎</span></div>
+      <div class="hot"><span class="rk">14</span><span class="txt">云初令首日热度超逐玉</span><span class="plat">微博</span></div>
+      <div class="hot"><span class="rk">15</span><span class="txt">肺癌晚期妈妈下厨，男子以为在做梦</span><span class="plat">微博</span></div>
+      <div class="hot"><span class="rk">16</span><span class="txt">离职沟通会上手机突然恢复出厂设置</span><span class="plat">微博</span></div>
+      <div class="hot"><span class="rk">17</span><span class="txt">虎牙因提供违规网络表演被罚 2 万元、没收违法所得 587.5 元</span><span class="plat">知乎</span></div>
+    </div>
+  </section>
+
+  <!-- ============ 趋势 ============ -->
+  <section id="d20261210-trend">
+    <div class="sec-label">
+      <h2>今日趋势归纳</h2>
+      <span class="en">Trends</span>
+      <span class="line"></span>
+    </div>
+    <div class="trend">
+      <p class="intro">把今天的信息放在一起看，有五条主线值得留在脑子里。前两条是全球与国内的宏观定价，后三条是国内的政策落地与市场结构。</p>
+      <ol>
+        <li>
+          <h4>全球加息周期重新启动，白宫与联储的矛盾公开化</h4>
+          <p>美联储年内第二次加息，点阵图指向 2027 年再加 50 个基点，长期中性利率预测升到 3.4%，等于承认"低利率时代回不去了"。香港金管局同日跟随上调至 4.50%。更值得注意的是政治层面：特朗普要"全球最低利率"，沃什回应"独立不意味着与世隔绝"——两边都在抢"通胀责任人"这个位置。对国内的含义很直接：外部利率往上、内部稳增长需要往下，货币政策腾挪空间被两头挤压，这解释了为什么"稳楼市稳股市"要靠行政工具而不是降息。</p>
+        </li>
+        <li>
+          <h4>CPI 弱、PPI 强的剪刀差，是今天盘面的完整注解</h4>
+          <p>CPI 同比 0.6%、核心 0.8%，环比还在降；PPI 同比 5.3%，官方把上涨归因于高端制造与智能制造的需求拉动。一边是下游需求不足，一边是上游与设备端有定价权，于是资金自然往"资源 + 科技"走，消费只能靠政策脉冲。最细的一个信号是黄金饰品价格从涨 4.5% 转为跌 8.5%、2022 年 3 月以来首次转降——金价高位已经把终端消费打到抗拒，这是"上游有价、下游不接"最通俗的证据。</p>
+        </li>
+        <li>
+          <h4>抗量子密码成了新主线，但基本面还空着</h4>
+          <p>美国 NSA、NIST 与多家云厂商、浏览器厂商在 72 小时内接连收紧 PQC 时间表，把面向 2030 年代的合规迁移提前到 2027 年；谷歌同日抛出"13 台量子机 21 秒破比特币私钥"的论文（并明确设备不存在、最早 2030 年后）。政策和学术同时给题材加柴，A 股量子科技连板扩散：电科网安 8 天 6 板、长虹美菱 4 连板、神州信息 9 天 5 板。<b>但电科网安自己发公告说抗量子密码业务尚无收入</b>——这条线现在是纯预期定价，追高的风险要自己算。</p>
+        </li>
+        <li>
+          <h4>供暖事件从个案变成治理样本："先立后破"被重新强调</h4>
+          <p>阳谷的问题不是天灾，是次序错了：旧厂 4 月拆、新厂 12 月还没稳，中间没有兜底；电厂 3 月就书面提示并网要到 12 月 31 日，这个信息没能变成决策。省报下场用"未立先破"定性，等于把一个县级事故上升为方法论检讨。同一天北京发"升温令"、地铁延长运力——同一个寒潮，两套应对，差距在"有没有留冗余"。这类事件后续通常带来两个动作：保供预案的冗余要求变硬，以及煤电关停节奏的审批变严。</p>
+        </li>
+        <li>
+          <h4>从缩量普跌到放量大涨只用一个上午，但量能还是老问题</h4>
+          <p>12-09 收盘还是 4400 多只下跌、成交 1.42 万亿；12-10 上午 11:26，沪指涨 1.07%、创业板指涨 3.27%、超 4800 股上涨，主线从"资源 + 科技"一把切到"大消费"。触发点不难找：政治局会议"扩内需"的滞后发酵、寒潮与冰雪旺季、加上 12-08 那批涨停票的赚钱效应。但<b>判断这波能不能站住，看的不是涨幅是量能</b>——机构给的标尺没变，成交回到 1.8 万亿以上才算增量入场。创业板量比只有 1.24，说明更多是存量资金在板块间腾挪，不是新钱进场。所以真正的观察点在今天下午和明天：量能跟不上，大消费的涨停潮会像 12-08 那样一天就散；跟得上，才算风格切换而不是又一轮轮动。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>本期收录</strong>：时政 7 条、财经 9 条、科技 9 条、社会 10 条、国际 10 条，热搜 17 条，合计 62 条。覆盖 2026-12-08 晚至 2026-12-10 上午 11:26。<strong>本版为 11:30 修订版</strong>：10:30 初版后补入 A 股盘中行情、午前新增消息与 10:08 热搜快照。</p>
+    <p><strong>口径说明</strong>：① 指数点位与涨跌幅来自行情接口 2026-12-10 11:26 快照（创业板指于 11:26:51、11:26:54 两次刷新，数值一致），盘中数据持续变动，收盘以交易所公布为准；深成指、科创综指为 10:49 数据（上海证券报），与 11:26 的品牌口径可能不同步，已分别标注时点。② CPI、PPI 为国家统计局初步数据，同比/环比口径以官网发布为准。③ 美联储决议为北京时间 12-10 03:00 公布，利率区间、点阵图数据转引自国际金融报与央广财经，最终以 FOMC 声明原文为准。④ 热搜榜单为 12-10 10:08 前后由聚合平台采集的快照，非实时终榜；各平台自标更新时间不同（百度约 20 分钟前、微博与抖音显示滞后 9 天），「金正恩将访华」「神舟二十三号返回全记录」等条目为前期话题残留（神舟二十三号实际返回时间为 11-30），<strong>未计入今日新闻</strong>。⑤ 普京关于扎波罗热、顿涅茨克目标的表态仅见俄媒转述与中文自媒体二次述评，未获取到克宫原文，且与乌方、西方估算差异明显，已在条目内标注。⑥ 阳谷供暖恢复进度截至 12-10 上午仍为一台机组试运行，后续是否稳定未获更新。⑦ 苹果桌面机器人、英伟达内控调查进展等条目为公司公告或媒体转述，非官方最终结论。⑧ MiniMax Code 的 Token 与评分数据为公司自测，OpenRouter 报告为其平台自报，两者均非第三方审计。⑨ 阿富汗空袭巴基斯坦的战果、马来西亚 AI 双栈方案、韩国第二座航天中心的选址与投资额，均为单方发布或外媒转述，独立核实未获取到。</p>
+    <p><strong>生成时间</strong>：2026-12-10 11:30 修订（初版 10:30） · 蓝风海 · 第 03 期</p>
+  </footer>
+      </div>
+    </div>
+
+    <!-- ===== 2026-12-09 星期三 ===== -->
+    <div class="issue" data-date="2026-12-09" data-weekday="星期三" data-title="外贸增 20.8% 与 A 股普涨同日出现 · 议息前夜外部变量却在加码">
+      <div class="wrapmax">
+<header class="masthead">
+    <div class="kicker">
+      <span>2026年12月9日</span><span class="dot"></span>
+      <span>星期三</span><span class="dot"></span>
+      <span>今日热点简报 · 第 02 期</span>
+    </div>
+    <h1>外贸增 20.8% 与 A 股普涨同日出现<br>议息前夜外部变量却在加码</h1>
+    <p class="dek">收录 12 月 8 日全天至 9 日上午的公开报道。每条标注<b>发生时间</b>与<b>来源名称、发布日期</b>；相互矛盾的数字并列呈现，无法核实的内容标注「未获取到」，不作推测。</p>
+  </header>
+
+  <!-- ============ 一屏速览 ============ -->
+  <div class="glance">
+    <div class="sec-label">
+      <h2>一屏速览</h2>
+      <span class="en">Top 5</span>
+      <span class="line"></span>
+    </div>
+    <div class="top5">
+
+      <div class="t5">
+        <div class="num">01</div>
+        <div class="body">
+          <span class="tag fin">财经</span>
+          <h3>前 11 月货物贸易进出口增长 20.8%，总值 49.8 万亿元已超去年全年</h3>
+          <p>出口 28.87 万亿元增 18.1%，进口 20.93 万亿元增 24.6%；11 月单月 4.99 万亿元、增 27.8%。进口增速高于出口，是这份数据里最值得注意的结构变化。</p>
+          <div class="meta" style="margin-top:9px;">
+            <span><span class="k">发生</span>2026-12-08 发布</span>
+            <span><span class="k">来源</span><span class="src">海关总署（新华社 2026-12-08）</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="t5">
+        <div class="num">02</div>
+        <div class="body">
+          <span class="tag">时政</span>
+          <h3>习近平出席中国文联十二大、中国作协十一大开幕式并发表重要讲话</h3>
+          <p>12 月 8 日上午在人民大会堂开幕。习近平强调文艺战线要坚定文化自信、矢志创新创造，为建设社会主义文化强国作出新的更大贡献。</p>
+          <div class="meta" style="margin-top:9px;">
+            <span><span class="k">发生</span>2026-12-08 上午</span>
+            <span><span class="k">来源</span><span class="src">新华社（2026-12-09）</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="t5">
+        <div class="num">03</div>
+        <div class="body">
+          <span class="tag fin">财经</span>
+          <h3>A 股全面反弹：沪指涨 1.08%，人形机器人掀涨停潮</h3>
+          <p>沪指报 3639.59 点，深成指涨 1.59%，创业板指涨 1.51%，科创 50 涨 2.84%，超 5200 只个股上涨。但成交 1.56 万亿元、缩量 166 亿元，是"存量博弈式普涨"。</p>
+          <div class="meta" style="margin-top:9px;">
+            <span><span class="k">发生</span>2026-12-08 收盘</span>
+            <span><span class="k">来源</span><span class="src">上交所 / 深交所行情，转引自上海证券报 2026-12-09</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="t5">
+        <div class="num">04</div>
+        <div class="body">
+          <span class="tag intl">国际</span>
+          <h3>议息前夜特朗普公开施压：要求美国利率"全球最低"</h3>
+          <p>12 月 8 日晚发长文，称当前 3.75%—4% 的利率"不可持续"，主张 GDP 增速应达 20%—25%。同日芝加哥大学调查显示超四成经济学家主张本周加息 50 个基点，远超市场预期的 25 个基点。</p>
+          <div class="meta" style="margin-top:9px;">
+            <span><span class="k">发生</span>2026-12-08 晚（当地时间）</span>
+            <span><span class="k">来源</span><span class="src">Truth Social / CNBC，转引自腾讯新闻 2026-12-09</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="t5">
+        <div class="num">05</div>
+        <div class="body">
+          <span class="tag intl">国际</span>
+          <h3>阿富汗与巴基斯坦相互空袭，南亚局势骤然升级</h3>
+          <p>巴方称 12 月 7 日夜空袭阿富汗尼姆鲁兹省营地、打死 30 余名恐怖分子；阿方称 8 日晚空袭巴俾路支省努什基地区、致 24 名巴方情报与军事人员伤亡。双方各执一词。</p>
+          <div class="meta" style="margin-top:9px;">
+            <span><span class="k">发生</span>2026-12-07 夜 / 12-08 晚</span>
+            <span><span class="k">来源</span><span class="src">巴基斯坦新闻与广播部、阿富汗方面，转引自新华社 2026-12-09</span></span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <nav class="chips">
+    <a href="#d20261209-pol"><span class="swatch" style="background:var(--c-pol)"></span>时政要闻</a>
+    <a href="#d20261209-fin"><span class="swatch" style="background:var(--c-fin)"></span>财经市场</a>
+    <a href="#d20261209-tech"><span class="swatch" style="background:var(--c-tech)"></span>科技产业</a>
+    <a href="#d20261209-soc"><span class="swatch" style="background:var(--c-soc)"></span>社会民生</a>
+    <a href="#d20261209-intl"><span class="swatch" style="background:var(--c-intl)"></span>国际局势</a>
+    <a href="#d20261209-hot"><span class="swatch" style="background:var(--c-hot)"></span>热搜话题</a>
+    <a href="#d20261209-trend">今日趋势</a>
+  </nav>
+
+  <!-- ============ 时政 ============ -->
+  <section id="d20261209-pol">
+    <div class="sec-head">
+      <span class="sw" style="background:var(--c-pol)"></span>
+      <h2>时政要闻</h2>
+      <span class="cnt">6 条</span>
+    </div>
+
+    <article class="item">
+      <h3>中国文联第十二次全国代表大会、中国作协第十一次全国代表大会开幕</h3>
+      <p class="sum">12 月 8 日上午在北京人民大会堂开幕，习近平出席并发表重要讲话，强调新时代新征程文艺战线要更好担负职责使命，坚定文化自信、矢志创新创造、努力实干担当，为建设社会主义文化强国、铸就中华文化新辉煌作出新的更大贡献。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-08 上午</span>
+        <span><span class="k">来源</span><span class="src">新华社 / 解放军报《起床号》2026-12-09</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>习近平会见波兰总理图斯克</h3>
+      <p class="sum">12 月 8 日下午在人民大会堂会见。今年是中波建立全面战略伙伴关系 10 周年，双方表示要以此为契机深化务实合作。图斯克于 12 月 7 日抵京，开始为期三天的正式访问。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-08 下午</span>
+        <span><span class="k">来源</span><span class="src">新华社（2026-12-08）</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>习近平同冰岛总统托马斯多蒂尔互致贺电，庆祝两国建交 55 周年</h3>
+      <p class="sum">12 月 8 日互致贺电。冰岛是最早承认新中国的西方国家之一，中冰于 1971 年建交。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-08</span>
+        <span><span class="k">来源</span><span class="src">新华社，转引自解放军报 2026-12-09</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>中俄举行第二十一轮战略安全磋商，提出"坚决制止日本再武装图谋"</h3>
+      <p class="sum">王毅同俄罗斯联邦安全会议秘书绍伊古举行磋商。会后表态中提及反对日本再武装，与近期日方在历史表述、导弹部署上的动作形成呼应。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-08</span>
+        <span><span class="k">来源</span><span class="src">外交部，转引自联合早报 / 头条热榜 2026-12-09</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>国防部回应日方篡改南京大屠杀展陈："容不得日方狡辩抵赖"</h3>
+      <p class="sum">国防部新闻发言人蒋斌就日本长崎核爆资料馆将"南京大屠杀"改称"南京事件"作出回应，表示公理昭彰。同期俄外交部已就日本计划在北海道部署导弹提出强烈抗议。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-08</span>
+        <span><span class="k">来源</span><span class="src">国防部 / 新华社（2026-12-08）</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>珠海原市长何宁卡被开除党籍，通报点名"使用假身份证"</h3>
+      <p class="sum">广东省纪委监委通报，何宁卡违规使用虚假身份证件、非法收受巨额财物，涉嫌犯罪问题移送检察机关审查起诉。同期水利部原党组成员、副部长田学斌涉嫌受贿案已被提起公诉。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-08 通报</span>
+        <span><span class="k">来源</span><span class="src">广东省纪委监委、最高检（2026-12-08 / 12-09）</span></span>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ 财经 ============ -->
+  <section id="d20261209-fin">
+    <div class="sec-head">
+      <span class="sw" style="background:var(--c-fin)"></span>
+      <h2>财经市场</h2>
+      <span class="cnt">7 条</span>
+    </div>
+
+    <article class="item">
+      <h3>前 11 月进出口增 20.8%，11 月单月增速达 27.8%</h3>
+      <p class="sum">海关总署数据：前 11 个月货物贸易进出口总值 49.8 万亿元、同比增长 20.8%，已超去年全年；其中出口 28.87 万亿元增 18.1%，进口 20.93 万亿元增 24.6%。11 月当月进出口 4.99 万亿元、增 27.8%。进口增速反超出口，既反映大宗商品价格与补库需求，也说明内需边际改善。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-08 发布</span>
+        <span><span class="k">来源</span><span class="src">海关总署，转引自新华社 2026-12-08</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>A 股低开高走全面普涨，超 5200 只个股收红</h3>
+      <p class="sum">沪指报 3639.59 点涨 1.08%，深成指 10768.18 点涨 1.59%，创业板指 2335.84 点涨 1.51%，科创 50 涨 2.84%，中证 1000 涨 3.26%，沪深 300 涨 0.49%。两市成交 1.56 万亿元、较前一日缩量 166 亿元。结构上人形机器人概念领涨（29 只相关个股涨逾 9%，华辰装备、海天瑞声等 20% 涨停），贵金属、商业航天、存储芯片走强；白酒、银行调整。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-08 收盘</span>
+        <span><span class="k">来源</span><span class="src">交易所行情，转引自上海证券报 / 国际金融报 2026-12-09</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>今晨开盘转跌：沪指 3626.15 点跌 0.37%，创业板指跌 1.39%</h3>
+      <p class="sum">截至 12 月 9 日 09:38，沪指报 3626.15 点、跌 0.37%，深成指 10677.14 点、跌 0.85%，创业板指 2303.32 点、跌 1.39%，科创 50 逆势涨 0.26%。昨日的普涨未能延续，与"缩量普涨、存量博弈"的判断一致。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-09 09:38</span>
+        <span><span class="k">来源</span><span class="src">交易所实时行情（2026-12-09 09:38:54 快照）</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>五部门印发乳制品提质升级意见，乳业板块涨 3.79%</h3>
+      <p class="sum">工信部等五部门提出到 2030 年奶源自给率稳定在 70% 以上、年营收超千亿企业 2—3 家、全面提质升级。当日乳业板块涨 3.79%，品渥食品 20% 涨停。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-08</span>
+        <span><span class="k">来源</span><span class="src">工业和信息化部等五部门，转引自中证网 2026-12-08</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>16 部门部署服务业发展促就业行动</h3>
+      <p class="sum">人社部等 16 部门印发通知，聚焦科技服务、现代物流等 6 大生产性服务业，以及居民服务、养老托育等 4 大生活性服务业扩大岗位供给。同期商务部等 8 部门印发《关于推进企业出海服务"高效办成一件事"的通知》。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-08</span>
+        <span><span class="k">来源</span><span class="src">人力资源社会保障部 / 商务部，转引自新华社 2026-12-08</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>前 11 月期货市场成交额 904.57 万亿元，同比增 33.92%</h3>
+      <p class="sum">中国期货业协会数据显示，1—11 月全国期货市场累计成交额同比增长 33.92%，在大宗商品波动加大的背景下延续高增。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-08 发布</span>
+        <span><span class="k">来源</span><span class="src">中国期货业协会，转引自中国新闻网 2026-12-09</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>美股议息前夜收涨，英伟达五连跌累计近 17%</h3>
+      <p class="sum">道指涨 0.63% 报 50738.80 点，标普 500 涨 0.48% 报 7257.08 点，纳指涨 0.84% 报 24026.10 点。费城半导体指数跌 0.65%，英伟达收 129.86 美元、跌 0.77%，为连续第五个交易日下跌。Anthropic 禁止 Claude 用于破解密码，带动网安软件股大涨（飞塔 +9.6%、Datadog +8.15%）。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-08（美股收盘）</span>
+        <span><span class="k">来源</span><span class="src">国际金融报 / 华尔街见闻 2026-12-09</span></span>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ 科技 ============ -->
+  <section id="d20261209-tech">
+    <div class="sec-head">
+      <span class="sw" style="background:var(--c-tech)"></span>
+      <h2>科技产业</h2>
+      <span class="cnt">6 条</span>
+    </div>
+
+    <article class="item">
+      <h3>智谱发布 GLM-5.4 旗舰模型：7500 亿参数，单位 Token 推理成本降 80%</h3>
+      <p class="sum">采用首个 Loop Transformer 架构，基座参数约 7500 亿，单位 Token 推理成本较年初下降 80%。港股智谱当日涨 12.75%。这是国产大模型把竞争维度从"跑分"转向"单位成本"的又一例证。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-08</span>
+        <span><span class="k">来源</span><span class="src">智谱官方发布，转引自中国基金报 2026-12-08</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>阿里发布视频生成大模型 HappyWan，单次直出 45 秒</h3>
+      <p class="sum">支持 70 组全模态参考、数十种语言与方言、时间戳精准编辑。定价 480P / 720P / 1080P 分别为 0.3 / 0.6 / 1.2 元每秒，1080P 价格约为 Seedance 2.5 的三成。视频生成进入长时长与价格战并行阶段。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-08</span>
+        <span><span class="k">来源</span><span class="src">阿里巴巴官微，转引自每日经济新闻 2026-12-09</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>字节跳动调整组织架构，梁汝波兼任大模型负责人</h3>
+      <p class="sum">将抖音、TikTok、今日头条、番茄小说、红果短剧等信息平台业务的产品战略、研发、算法团队整合；AI 业务由 CEO 梁汝波亲自兼任大模型部门负责人。这次调整把"平台"与"模型"两条线并到同一决策层。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-08</span>
+        <span><span class="k">来源</span><span class="src">陆家嘴财经早餐引述公开信息 2026-12-09</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>三星四季度 DRAM 价格环比涨约 20%，HBM 与服务器内存涨幅更大</h3>
+      <p class="sum">三星已与主要客户签订供货合同并按新价供货，其中 HBM、AI 内存及服务器 DRAM 部分产品涨幅超 20%。这是继基板涨价约 15% 之后，存储链条的第二轮提价，压力将沿整机与终端传导。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-08 披露</span>
+        <span><span class="k">来源</span><span class="src">陆家嘴财经早餐引述产业链信息 2026-12-09</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>海光信息本月将发布国产高端 GPU"深算四号"</h3>
+      <p class="sum">据媒体报道，深算四号（DCU-4G）将于本月发布，基于该 GPU 的新一代超节点综合性能有望对标国际主流旗舰产品。海光信息回应称"建议关注光合组织 2026 人工智能创新大会动态"，未直接确认。同期 AMD 宣布收购波兰机器人仿真企业 Robotec.ai，补强"物理 AI"软件栈。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-08 至 12-09</span>
+        <span><span class="k">来源</span><span class="src">每日经济新闻 2026-12-09</span></span>
+        <span><span class="k">注</span>海光未正式确认发布时间与规格</span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>欧盟指定亚马逊 AWS、微软 Azure 为首批云服务"守门人"</h3>
+      <p class="sum">欧盟委员会依据《数字市场法案》作出指定，两家公司有六个月时间确保云服务完全符合相关义务。这是 DMA 首次把云服务纳入"守门人"监管范围，对欧洲云市场的准入与互操作性规则影响深远。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-08</span>
+        <span><span class="k">来源</span><span class="src">欧盟委员会，转引自陆家嘴财经早餐 2026-12-09</span></span>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ 社会 ============ -->
+  <section id="d20261209-soc">
+    <div class="sec-head">
+      <span class="sw" style="background:var(--c-soc)"></span>
+      <h2>社会民生</h2>
+      <span class="cnt">6 条</span>
+    </div>
+
+    <article class="item">
+      <h3>最高检挂牌督办福建宁德吉坑隧道火灾事故案</h3>
+      <p class="sum">12 月 5 日零时许，沈海高速福建福鼎段吉坑隧道内一辆重型半挂货车起火产生大量浓烟，导致后方客车大巴上 26 人遇难、10 人受伤。福鼎市公安局当日以涉嫌重大责任事故罪立案，对 5 名责任人刑事拘留。最高检要求查清事故原因、准确区分罪责程度、对罪责严重者依法从严惩处。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-05 事故 · 12-09 挂牌督办</span>
+        <span><span class="k">来源</span><span class="src">最高人民检察院，转引自央视网 / 光明网 2026-12-09</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>顺丰"货到付款"乱象：85 岁老人半年收 107 个快递，多部门介入</h3>
+      <p class="sum">媒体报道江西南昌一名 85 岁老人半年收到 107 个货到付款包裹，4 万余元养老钱被消耗至只剩 3.33 元，快递网点明知异常仍配合发货。南昌市场监管、公安与邮政管理部门已介入调查，事件登上微博热搜第 2 位。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-08 至 12-09 发酵</span>
+        <span><span class="k">来源</span><span class="src">媒体曝光及南昌相关部门通报，转引自微博热搜榜 2026-12-09</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>山东阳谷 10 多万人供暖延误，新热源第四次点火后进入试运行</h3>
+      <p class="sum">央视《焦点访谈》报道，阳谷县新热源祥光电厂点火多次失败，12 月 7 日第四次点火成功后逐步供暖，目前仍处试运行阶段。涉及居民 10 余万人。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-07 点火 · 12-08 至 12-09 报道</span>
+        <span><span class="k">来源</span><span class="src">中央广播电视总台《焦点访谈》2026-12-08</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>一名 61 岁中国女性在日本横滨遭殴致颅脑重伤，中使馆提出交涉</h3>
+      <p class="sum">12 月 3 日，该女性因拍照删图纠纷遭陌生男子尾随殴打，致严重颅脑损伤，嫌疑人被当场控制。中国驻日本大使馆 12 月 8 日表示已向日本当地警方提出交涉，要求依法严惩施暴者，并再次提醒在日中国公民提高安全防范意识。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-03 事发 · 12-08 使馆交涉</span>
+        <span><span class="k">来源</span><span class="src">中国驻日本大使馆，转引自央视新闻 2026-12-09</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>中央气象台发布暴雪、寒潮双预警，0℃ 线南压至苏皖北部</h3>
+      <p class="sum">12 月 8 日发布，陕西中南部、湖北西北部等地有大雪或暴雪（10—13 毫米）；9 日早晨 0℃ 线南压至苏皖北部至湖北中部，江南、华南多地降温 6—10℃。湖北西南部、湖南西北部局地有冻雨，福建中部、广东中部局地有暴雨。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-08 发布</span>
+        <span><span class="k">来源</span><span class="src">中央气象台，转引自央视新闻 2026-12-09</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>2027 年考研 12 月 19—20 日举行，今日开通准考证下载</h3>
+      <p class="sum">研招网 12 月 9 日开通准考证下载功能，考生可使用网上报名时的账号和密码登录自行下载打印。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-09 开通</span>
+        <span><span class="k">来源</span><span class="src">教育部 / 研招网，转引自央视新闻 2026-12-09</span></span>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ 国际 ============ -->
+  <section id="d20261209-intl">
+    <div class="sec-head">
+      <span class="sw" style="background:var(--c-intl)"></span>
+      <h2>国际局势</h2>
+      <span class="cnt">6 条</span>
+    </div>
+
+    <article class="item">
+      <h3>阿富汗与巴基斯坦相互空袭，双方各自通报战果</h3>
+      <p class="sum">巴基斯坦新闻与广播部长塔拉尔 12 月 8 日声明称，巴军方 12 月 7 日夜间空袭阿富汗西南部尼姆鲁兹省一处营地，打死 30 余名恐怖分子。阿富汗方面称，8 日晚空袭巴基斯坦俾路支省努什基地区，造成 24 名巴方情报和军事人员伤亡。两组数字均由冲突一方单方面发布，<span class="unverified">未获第三方独立核实</span>。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-07 夜 / 12-08 晚</span>
+        <span><span class="k">来源</span><span class="src">巴基斯坦新闻与广播部、阿富汗方面，转引自新华社 2026-12-09</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>也门首都萨那遭密集空袭，4 座电站被炸，胡塞威胁袭击利雅得地标</h3>
+      <p class="sum">当地时间 12 月 8 日晚，萨那多地发生剧烈爆炸、市区有明显震感，疑似遭沙特主导多国联军密集空袭。胡塞武装称联军空袭了萨那 4 座电站（含发电站与变电站），是空袭前萨那仍能运行的最主要 4 座。胡塞同日警告相关人员撤离利雅得王国中心大厦，称其已成"合法打击目标"。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-08 傍晚至夜间（当地时间）</span>
+        <span><span class="k">来源</span><span class="src">中央广播电视总台报道员，转引自央视新闻 2026-12-09</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>特朗普议息前夜施压美联储，要求"全球最低利率"</h3>
+      <p class="sum">12 月 8 日晚在社交媒体发长文，称当前 3.75%—4% 的政策利率"对美国不可持续"，主张美国应支付全球最低利率，并称 GDP 增速应达 20% 甚至 25%、美国"并不存在通胀"。他提到每 1 个百分点利息成本为 6600 亿美元、美国有 40 万亿美元债务。市场预期本次会议加息 25 个基点至 4.00%—4.25%，芝加哥大学调查则显示超四成经济学家主张加息 50 个基点。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-08 晚（当地时间）</span>
+        <span><span class="k">来源</span><span class="src">Truth Social / CNBC，转引自腾讯新闻、国际金融报 2026-12-09</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>美国政府拨款 12 月 11 日到期，特朗普威胁"停摆就撤军停援"</h3>
+      <p class="sum">特朗普 12 月 7 日敦促国会通过新拨款法案，称若政府再次停摆，将撤回部署在全球各地的美军并停止包括对乌克兰在内的对外援助。美国在欧洲部署约 8 万名军事人员，国防部长赫格塞思已起草暂停对乌支持的备忘录（尚未签署）。泽连斯基 12 月 8 日回应称"美国施压对象应是俄罗斯而非乌克兰"；佩斯科夫称普京年底前暂无与特朗普的接触安排。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-07 至 12-08</span>
+        <span><span class="k">来源</span><span class="src">央视新闻 / 路透社 / 凤凰网 2026-12-09</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>德国二战后首次选出极右翼政党州长</h3>
+      <p class="sum">德国萨克森-安哈尔特州议会举行州长选举，德国选择党候选人乌尔里希·西格蒙德在第二轮投票中当选。这是二战后德国首次由极右翼政党人士出任州长，对 2027 年联邦政治格局具有指标意义。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-08</span>
+        <span><span class="k">来源</span><span class="src">陆家嘴财经早餐引述德国媒体报道 2026-12-09</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>英国将于 2027 年 5 月起禁止 16 岁以下人群使用社交媒体</h3>
+      <p class="sum">英国政府 12 月 7 日发表声明，计划从 2027 年 5 月 26 日起正式实施社交媒体禁令，禁止 16 岁以下人群使用一系列社交媒体应用程序。同期韩国拟将刑事责任年龄门槛降至 13 岁，多国正同步收紧未成年人网络与司法保护规则。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-07 声明</span>
+        <span><span class="k">来源</span><span class="src">英国政府声明，转引自央视新闻 / 中国新闻网 2026-12-09</span></span>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ 热搜 ============ -->
+  <section id="d20261209-hot">
+    <div class="sec-head">
+      <span class="sw" style="background:var(--c-hot)"></span>
+      <h2>热搜话题</h2>
+      <span class="cnt">采集于 2026-12-09 00:55—09:12</span>
+    </div>
+    <p style="font-size:12.5px;color:var(--ink-3);margin:10px 0 0;">
+      以下为第三方热榜聚合站抓取的榜单快照，热度值与排序随平台实时变动，仅作舆论温度参考，不等同于事实认定。
+    </p>
+    <div class="hot-grid">
+      <div class="hot"><span class="rk top">1</span><span class="txt">纽约又有 2 名亚裔遇袭（百度 781 万 / 微博 114 万）</span><span class="plat">百度 / 微博</span></div>
+      <div class="hot"><span class="rk top">1</span><span class="txt">拜仁 3:5 不敌布拉格斯拉维亚（1206 万）</span><span class="plat">抖音</span></div>
+      <div class="hot"><span class="rk top">1</span><span class="txt">人民日报就梁杰财遇袭身亡发文</span><span class="plat">百度</span></div>
+      <div class="hot"><span class="rk">2</span><span class="txt">多部门介入顺丰"货到付款"乱象（84.7 万）</span><span class="plat">微博</span></div>
+      <div class="hot"><span class="rk">2</span><span class="txt">机票跌成"地板价"（771 万）</span><span class="plat">百度</span></div>
+      <div class="hot"><span class="rk">2</span><span class="txt">第十六届中国航展（1144 万）</span><span class="plat">抖音</span></div>
+      <div class="hot"><span class="rk">3</span><span class="txt">中国外贸彰显制造业大国硬核实力（68.3 万）</span><span class="plat">微博</span></div>
+      <div class="hot"><span class="rk">3</span><span class="txt">前 11 月货物贸易进出口增长 20.8%（1128 万）</span><span class="plat">抖音</span></div>
+      <div class="hot"><span class="rk">3</span><span class="txt">11 月销量前十仅一款燃油车（752 万）</span><span class="plat">百度</span></div>
+      <div class="hot"><span class="rk">4</span><span class="txt">阿富汗和巴基斯坦相互空袭（752 万）</span><span class="plat">百度</span></div>
+      <div class="hot"><span class="rk">4</span><span class="txt">巴萨 2:1 曼城（1110 万）</span><span class="plat">抖音</span></div>
+      <div class="hot"><span class="rk">5</span><span class="txt">"在纽约等地铁，只能躲大垃圾箱后"（742 万）</span><span class="plat">百度</span></div>
+      <div class="hot"><span class="rk">5</span><span class="txt">中国女性在日被殴打画面曝光（31.9 万）</span><span class="plat">微博</span></div>
+      <div class="hot"><span class="rk">6</span><span class="txt">珠海原市长被开除党籍：使用假身份证（733 万）</span><span class="plat">百度</span></div>
+      <div class="hot"><span class="rk">7</span><span class="txt">美股收盘：英伟达 5 连跌</span><span class="plat">百度</span></div>
+      <div class="hot"><span class="rk">8</span><span class="txt">《王者荣耀》回应"皮肤被泄露"（1045 万）</span><span class="plat">抖音</span></div>
+      <div class="hot"><span class="rk">9</span><span class="txt">超 4 万人请愿更换梁杰财案主审法官</span><span class="plat">知乎 / 凤凰</span></div>
+      <div class="hot"><span class="rk">10</span><span class="txt">"养了 128 个人"不是霸座的理由</span><span class="plat">百度</span></div>
+      <div class="hot"><span class="rk">11</span><span class="txt">王力宏为梁杰财捐出演唱会收益（13.4 万）</span><span class="plat">微博</span></div>
+      <div class="hot"><span class="rk">12</span><span class="txt">肖战被 AI 盗脸<span class="unverified">未见当事人或平台正式声明</span></span><span class="plat">微博</span></div>
+      <div class="hot"><span class="rk">13</span><span class="txt">警惕虚假天气信息、事故谣言（辟谣）</span><span class="plat">百度 / 抖音</span></div>
+      <div class="hot"><span class="rk">14</span><span class="txt">"2 大 1 小"套餐儿童限高 0.6 米</span><span class="plat">百度</span></div>
+      <div class="hot"><span class="rk">15</span><span class="txt">苹果糖成新晋热门甜品（1038 万）</span><span class="plat">抖音</span></div>
+      <div class="hot"><span class="rk">16</span><span class="txt">杨瀚森有望 13 日对阵老鹰复出（914 万）</span><span class="plat">抖音</span></div>
+    </div>
+  </section>
+
+  <!-- ============ 趋势 ============ -->
+  <section id="d20261209-trend">
+    <div class="sec-label" style="margin-bottom:14px;">
+      <h2>今日趋势归纳</h2>
+      <span class="en">Takeaways</span>
+      <span class="line"></span>
+    </div>
+    <div class="trend">
+      <p class="intro">把 12 月 8 日一整天和今早的信息放在一起，主线其实只有一条：<strong>外需的数据比内需的情绪更硬</strong>。外贸、A 股、人民币同向走强，但支撑它们的是出口订单与外部宽松预期，而不是国内需求的实质回暖；而外部那条线，正在议息前夜变得不确定。</p>
+      <ol>
+        <li>
+          <h4>外需是四季度最硬的支撑，但要看基数</h4>
+          <p>前 11 月进出口 49.8 万亿元、增 20.8%，11 月单月增 27.8%，且已超去年全年。进口增速（24.6%）高于出口（18.1%）是个积极信号，说明国内补库与大宗需求在恢复。但 27.8% 这样的单月增速里含有明显的低基数成分，明年一季度能否延续，取决于外需订单而不取决于政策。</p>
+        </li>
+        <li>
+          <h4>A 股是"存量博弈式普涨"，不是增量入场</h4>
+          <p>12 月 8 日超 5200 只个股上涨、涨停家数明显增多，但成交 1.56 万亿元反而缩量 166 亿元。没有增量资金的普涨，本质是前期超跌板块的修复性轮动。今晨开盘沪指跌 0.37%、创业板指跌 1.39%，基本验证了这个判断——修复一天就到位了。</p>
+        </li>
+        <li>
+          <h4>议息前夜的政策博弈进入白热化，分歧本身就是波动源</h4>
+          <p>特朗普公开要求"全球最低利率"、声称美国"不存在通胀"、要 20%—25% 的 GDP 增速；同时芝加哥大学调查显示超四成经济学家主张加息 50 个基点，市场却只定价 25 个基点。白宫、学界、市场三方预期彼此背离，这种背离一旦被决议打破，就是跨市场的同时重定价。</p>
+        </li>
+        <li>
+          <h4>南亚与中东同时升温，能源与航运风险重新定价</h4>
+          <p>阿富汗与巴基斯坦互相空袭、也门萨那 4 座主要电站被炸、胡塞威胁利雅得地标、卡塔尔 LNG 船在海湾遇袭——四条线同时指向能源基础设施与航运通道。油价昨日虽小幅回落，但这种回落建立在"供应未实质中断"的假设上，假设本身很脆弱。</p>
+        </li>
+        <li>
+          <h4>国产 AI 的竞争维度已从"跑分"换成"单位成本"</h4>
+          <p>智谱 GLM-5.4 把单位 Token 成本压降 80%，阿里 HappyWan 用三成价格打 1080P 视频生成，MiniMax Code 用少 57% 的 Token 打到与第一梯队持平的分数。三家在同一天给出同一种答案：能力已接近，接下来拼的是谁能把每次调用的成本降到最低。这与昨天"算力降本"的主线是同一条。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>关于本简报</strong>　本期覆盖 2026-12-08 全天至 2026-12-09 上午的公开报道，共 31 条正文（速览 5 条、时政 6、财经 7、科技 6、社会 6、国际 6）加 24 条热搜。所有条目均标注发生时间与来源名称、发布日期；无法核实的内容已标注，未作推测性补全。</p>
+    <p><strong>口径提示</strong>　① 阿巴互袭的伤亡数字均由冲突一方单方面发布，未见第三方核实，故并列呈现；② 海光"深算四号"的发布时间与规格来自媒体转述，公司未正式确认；③ 美股、油价、金价在不同信源存在口径差异（如布伦特原油 89.55 与 90.75 美元），已择一标注并注明出处；④ 热榜数据由第三方聚合站抓取，各平台排序与热度口径不一，且会实时变动。</p>
+    <p><strong>生成时间</strong>　2026-12-09 09:40（GMT+8）　·　行情快照时点 09:38　·　蓝风海</p>
+  </footer>
+      </div>
+    </div>
+
+    <!-- ===== 2026-12-08  ===== -->
+    <div class="issue" data-date="2026-12-08" data-weekday="" data-title="政策定调与算力降本并行 · 海外风险偏好继续收缩">
+      <div class="wrapmax">
+<header class="masthead">
+    <div class="kicker">
+      <span>2026年12月8日</span><span class="dot"></span>
+      <span>星期二 · 农历十月三十</span><span class="dot"></span>
+      <span>今日热点简报</span>
+    </div>
+    <h1>政策定调与算力降本并行<br>海外风险偏好继续收缩</h1>
+    <p class="dek">覆盖时政、财经、科技、社会、国际五大领域，另附全网热搜。所有条目均标注<b>发生时间</b>与<b>来源及发布日期</b>；抓取不到或无法交叉确认的内容已如实标注「未获取到」，不作推测补全。</p>
+  </header>
+
+  <!-- ============ 一屏速览 ============ -->
+  <div class="glance">
+    <div class="sec-label">
+      <h2>一屏速览</h2>
+      <span class="en">Top 5</span>
+      <span class="line"></span>
+    </div>
+    <div class="top5">
+
+      <div class="t5">
+        <div class="num">01</div>
+        <div class="body">
+          <span class="tag">时政</span>
+          <h3>中央政治局会议定调 2027 年经济：扩内需与就业优先"摆在突出位置"</h3>
+          <p>会议提出实施更加积极有效的财政政策、适度宽松的货币政策，完善资本市场稳市机制、努力稳住房地产市场。这是"十五五"开局年之前最重要的一次政策定调。</p>
+          <div class="meta" style="margin-top:9px;">
+            <span><span class="k">发生</span>2026-12-07</span>
+            <span><span class="k">来源</span><span class="src">新华社 / 人民日报（2026-12-08 第01版）</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="t5">
+        <div class="num">02</div>
+        <div class="body">
+          <span class="tag">时政</span>
+          <h3>张国清兼任上海市委书记</h3>
+          <p>中共中央决定，张国清同志兼任上海市委委员、常委、书记，上海市委主要负责同志职务调整。</p>
+          <div class="meta" style="margin-top:9px;">
+            <span><span class="k">发生</span>2026-12-07 前后（"日前"）</span>
+            <span><span class="k">来源</span><span class="src">央视新闻（2026-12-08）</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="t5">
+        <div class="num">03</div>
+        <div class="body">
+          <span class="tag">财经</span>
+          <h3>第十六届中国航展珠海开幕，C919 获超 200 架订单</h3>
+          <p>近 50 个国家和地区、1100 多家企业、3000 多件装备参展；中国商飞与多家航司及租赁公司签约，国产大飞机单届订单规模创高。</p>
+          <div class="meta" style="margin-top:9px;">
+            <span><span class="k">发生</span>2026-12-07</span>
+            <span><span class="k">来源</span><span class="src">央视新闻 / 央广网（2026-12-08）</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="t5">
+        <div class="num">04</div>
+        <div class="body">
+          <span class="tag fin">财经</span>
+          <h3>A 股缩量调整，沪指险守 3600 点</h3>
+          <p>沪指跌 0.50% 报 3600.6 点，创业板指跌 2.25%，两市成交 1.57 万亿元、缩量 4489 亿元；超 3800 只个股下跌，大消费逆势走强。</p>
+          <div class="meta" style="margin-top:9px;">
+            <span><span class="k">发生</span>2026-12-07 收盘</span>
+            <span><span class="k">来源</span><span class="src">财联社 / 同花顺财经（2026-12-08）</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="t5">
+        <div class="num">05</div>
+        <div class="body">
+          <span class="tag intl">国际</span>
+          <h3>巴基斯坦铜金矿遭恐袭，外交部强烈谴责</h3>
+          <p>俾路支省雷科迪克铜金矿营地遇袭，造成 8 人死亡、含 3 名外国公民；外交部发言人毛宁表示"恐怖分子的行径令人发指"。</p>
+          <div class="meta" style="margin-top:9px;">
+            <span><span class="k">发生</span>2026-12-05 凌晨（袭击）· 12-07 回应</span>
+            <span><span class="k">来源</span><span class="src">环球网 / 腾讯新闻（2026-12-08）</span></span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============ 导航 ============ -->
+  <nav class="chips">
+    <a href="#d20261208-pol"><span class="swatch" style="background:var(--c-pol)"></span>时政要闻</a>
+    <a href="#d20261208-fin"><span class="swatch" style="background:var(--c-fin)"></span>财经市场</a>
+    <a href="#d20261208-tech"><span class="swatch" style="background:var(--c-tech)"></span>科技产业</a>
+    <a href="#d20261208-soc"><span class="swatch" style="background:var(--c-soc)"></span>社会民生</a>
+    <a href="#d20261208-intl"><span class="swatch" style="background:var(--c-intl)"></span>国际局势</a>
+    <a href="#d20261208-hot"><span class="swatch" style="background:var(--c-hot)"></span>热搜话题</a>
+    <a href="#d20261208-trend">今日趋势</a>
+  </nav>
+
+  <!-- ============ 时政 ============ -->
+  <section id="d20261208-pol">
+    <div class="sec-head">
+      <span class="sw" style="background:var(--c-pol)"></span>
+      <h2>时政要闻</h2>
+      <span class="cnt">6 条</span>
+    </div>
+
+    <article class="item">
+      <h3>中共中央政治局召开会议，分析研究 2027 年经济工作</h3>
+      <p class="sum">会议同时听取中央纪委国家监委工作汇报，研究部署 2027 年党风廉政建设和反腐败工作。经济部分强调把扩大内需战略和就业优先战略摆在突出位置，实施更加积极有效的财政政策与适度宽松的货币政策，培育内需潜力、推动消费扩容提质、促进投资止跌回稳，并提出完善资本市场稳市机制、推动房地产发展新模式基础制度平稳落地。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-07</span>
+        <span><span class="k">来源</span><span class="src">新华社，转引自《人民日报》2026-12-08 第01版</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>中共中央召开党外人士座谈会，习近平主持并发表重要讲话</h3>
+      <p class="sum">12 月 4 日在中南海召开，就今年经济形势和明年经济工作听取各民主党派中央、全国工商联负责人和无党派人士代表的意见建议。习近平强调明年是党和国家政治生活中的重要一年，要"加力稳就业、稳企业、稳市场、稳预期"，以实际行动迎接中共二十一大胜利召开。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-04（12-07 由新华社发布）</span>
+        <span><span class="k">来源</span><span class="src">新华社 / 人民日报 2026-12-08 第01版</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>张国清兼任上海市委委员、常委、书记</h3>
+      <p class="sum">中共中央作出上述决定，上海市委主要负责同志职务随之调整。这是本周最受关注的地方主官人事变动。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-07 前后（官方表述为"日前"）</span>
+        <span><span class="k">来源</span><span class="src">央视新闻《早啊！新闻来了》2026-12-08</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>中俄将举行第二十一轮战略安全磋商，绍伊古 12 月 7 日晚抵京</h3>
+      <p class="sum">外交部发言人宣布，俄罗斯联邦安全会议秘书绍伊古将出席中俄有关机制性会议；中共中央政治局委员、中央外办主任王毅将同其举行第二十一轮战略安全磋商。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-07 晚（抵京）</span>
+        <span><span class="k">来源</span><span class="src">外交部，转引自北京日报客户端 2026-12-08</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>波兰总理图斯克抵京，开始为期三天正式访问</h3>
+      <p class="sum">图斯克于 12 月 7 日抵达北京。在中欧经贸关系与地区热点问题交织的背景下，此访被视为中欧高层直接沟通的延续，"随行人员大包小包"的现场画面同步登上百度热搜第 5 位。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-07</span>
+        <span><span class="k">来源</span><span class="src">央视网 / 央广网（2026-12-08）</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>党中央印发关于党的二十一大代表选举工作通知</h3>
+      <p class="sum">通知对代表选举工作作出全面部署，《人民日报》同日刊发评论员文章，要求"高标准高质量做好党的二十一大代表选举工作"。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-07 至 12-08 期间发布</span>
+        <span><span class="k">来源</span><span class="src">央视网 / 人民日报（2026-12-08）</span></span>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ 财经 ============ -->
+  <section id="d20261208-fin">
+    <div class="sec-head">
+      <span class="sw" style="background:var(--c-fin)"></span>
+      <h2>财经市场</h2>
+      <span class="cnt">8 条</span>
+    </div>
+
+    <article class="item">
+      <h3>A 股缩量调整：沪指跌 0.50% 险守 3600 点，创业板指跌 2.25%</h3>
+      <p class="sum">两市成交额 1.57 万亿元，较上一交易日缩量 4489 亿元；全市场超 3800 只个股下跌，跌停个股增至 40 多只。结构上大消费逆势走强（金徽酒 2 连板，古越龙山、会稽山、家家悦等涨停），地产链午后冲高（万科 A 一度涨超 6%）；通信设备、半导体、航天军工、CPO 跌幅居前。同日恒生指数收涨 0.36% 报 22351.86 点，恒生科技指数涨 0.95%。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-07 收盘</span>
+        <span><span class="k">来源</span><span class="src">财联社《昨日行情回顾》、同花顺财经（2026-12-08）</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>社保基金境内投资新规公布：股票类合计不得高于 40%</h3>
+      <p class="sum">财政部、人力资源社会保障部公布《全国社会保障基金境内投资管理办法》，自 2027 年 1 月 1 日起施行。明确可投资 11 类境内产品和工具，存款和利率类不低于 40%，信用固收类、二级市场股票类、直接股权类分别不高于 20%、40%、30%；投资管理人净资产门槛提高至不低于 10 亿元，并要求建立长周期考核机制。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-07 发布（2027-01-01 施行）</span>
+        <span><span class="k">来源</span><span class="src">财政部 / 人社部，转引自新华社、陆家嘴财经早餐 2026-12-08</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>11 月末外储 33841 亿美元，黄金储备"25 连增"</h3>
+      <p class="sum">外汇储备较 10 月末下降 210 亿美元、降幅 0.62%，主因美元指数上涨与资产价格折算；黄金储备 7894 万盎司，环比增 64 万盎司（10 月为增 76 万盎司，步伐放缓）。国家外汇管理局称规模仍稳定在 3.3 万亿美元以上。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-07 公布（数据截至 11 月末）</span>
+        <span><span class="k">来源</span><span class="src">中国人民银行 / 国家外汇管理局，转引自深圳新闻网 2026-12-08</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>特斯拉终止与 SpaceX 合并谈判，股价单日跌 10.36%</h3>
+      <p class="sum">特斯拉向 SEC 提交 8-K 文件，宣布终止有关潜在业务合并的谈判，董事会特别委员会已解散；双方未能就估值等多项交易条款达成一致。当日特斯拉收跌 10.36%，SpaceX 跌 2.89%，被市场称为 3.6 万亿美元级交易搁浅。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-07（美股交易日）</span>
+        <span><span class="k">来源</span><span class="src">特斯拉 SEC 8-K 文件，转引自华尔街见闻 / 金十数据 2026-12-08</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>美股三大指数齐跌，纳指跌 1.49%，存储芯片股重挫</h3>
+      <p class="sum">道指跌 0.67% 报 50420.61 点，标普 500 跌 1.02% 报 7222.54 点，纳指跌 1.49% 报 23826.04 点；费城半导体指数跌近 4%，闪迪跌超 11%、美光跌逾 6%，英伟达跌逾 5%，Anthropic 跌超 8% 终结 7 连涨。中概逆市反弹，纳斯达克中国金龙指数涨 1.15%。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-07（美股收盘）</span>
+        <span><span class="k">来源</span><span class="src">陆家嘴财经早餐 / 华尔街见闻 2026-12-08</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>港交所拟推人民币计价、实物交割黄金期货</h3>
+      <p class="sum">港交所宣布与上海黄金交易所合作推出该合约，拟 2027 年下半年推出（待监管批准）。标的为纯度不低于 99.99% 的 1 公斤金锭，在港交所旗下香港期货交易所交易，支持收市后及假期交易，实物交割经上金所黄金账户系统及国际板指定金库完成。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-07 宣布</span>
+        <span><span class="k">来源</span><span class="src">香港交易所，转引自陆家嘴财经早餐 2026-12-08</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>三星、SK 海力士再度上调通用 DRAM 基板采购价</h3>
+      <p class="sum">三星已与主要基板供应商达成协议，PC 与服务器用 DDR5 封装基板采购价上调约 15%；SK 海力士正协商进一步涨幅。叠加小米集团总裁卢伟冰"内存涨价远未结束、手机价格还会继续涨"的表态，存储涨价正沿终端传导。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-07 至 12-08</span>
+        <span><span class="k">来源</span><span class="src">财联社 / 腾讯新闻《早！12-8》（2026-12-08）</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>蓝色起源完成超 100 亿美元 A 轮融资，投后估值约 1400 亿美元</h3>
+      <p class="sum">由 Coatue 资本与贝索斯共同领投，亚马逊、英伟达、OpenAI 等参投。这是蓝色起源首次对外募资，也是商业航天领域罕见的大额单轮。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-07 至 12-08 披露</span>
+        <span><span class="k">来源</span><span class="src">陆家嘴财经早餐 2026-12-08</span></span>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ 科技 ============ -->
+  <section id="d20261208-tech">
+    <div class="sec-head">
+      <span class="sw" style="background:var(--c-tech)"></span>
+      <h2>科技产业</h2>
+      <span class="cnt">6 条</span>
+    </div>
+
+    <article class="item">
+      <h3>MiniMax 发布 2.74T 参数 M4，把 KV 缓存从显存搬到 SSD</h3>
+      <p class="sum">该模型通过 Sparse Attention 将 KV Cache 下沉至 SSD，使其可在显存仅为英伟达 GB300 一半的国产芯片上运行；据称单芯片吞吐 1589 tokens/s、单用户 100 tokens/s。此前 12 月 7 日凌晨，MiniMax 还以 MIT 协议开源 NVMe 引擎 MFlashKV，将 KV 缓存单 GB 成本从约 220 美元降至 1.25 美元。"以存储换显存"成为算力受限环境下的新范式。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-08（M4 发布）· 12-07 凌晨（MFlashKV 开源）</span>
+        <span><span class="k">来源</span><span class="src">MiniMax 官方 GitHub、华尔街见闻、AI 热报（2026-12-08）</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>阿里云灵骏"真武 M890"超节点新增宁夏中卫可用区，单集群可达 10 万卡</h3>
+      <p class="sum">采用平头哥自研 GPU，企业即日起可在云上直接调用。这是该实例继今年 8 月乌兰察布首发后的第二个可用区；中卫同时提供 64 卡 / 6TB 显存的超节点实例与 8 卡裸金属方案。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-07</span>
+        <span><span class="k">来源</span><span class="src">阿里云公告，转引自 IT 之家 / AI 早间新闻 2026-12-08</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>摩尔线程 MTT S5000 完成 2 万卡单体智算集群交付</h3>
+      <p class="sum">公司公告称，由该产品搭建的 GPU 智算集群已全部上架点亮，是其智算 GPU 迄今在单体集群层面的最大规模批量交付，标志国产 GPU 在大规模训练场景迈过系统级部署门槛。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-06 晚（公告）</span>
+        <span><span class="k">来源</span><span class="src">摩尔线程公告，转引自 36 氪 / AI 早间新闻 2026-12-08</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>工信部批准 213 项行业标准，含 AI 模型管理平台技术要求</h3>
+      <p class="sum">其中包括《人工智能 产品服务 模型管理平台技术要求》，通信行业占 185 项、电子行业 6 项、石化行业 12 项等；同期批准 151 项行业计量技术规范。该标准对模型接入、部署、运行与能力管理提出统一要求，为模型服务平台规模化落地提供依据。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-07</span>
+        <span><span class="k">来源</span><span class="src">工业和信息化部，转引自 36 氪 2026-12-08</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>芯原推出 AIVP9000 AI 视频处理解决方案</h3>
+      <p class="sum">面向 AIGC、摄像头视频处理、云桌面与云游戏等场景，提供 AI 降噪、细节重建与 HDR 增强，支持最高 8K×4K、60fps 处理；采用自研 Neurobrick 技术将 AI 算法集成进视频处理链路。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-08 发布</span>
+        <span><span class="k">来源</span><span class="src">芯原股份（688521.SH）公告，美通社 2026-12-08</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>小米 AI 眼镜 Pro 定档 12 月 10 日：4K 录制 + 眼动追踪</h3>
+      <p class="sum">与小米 18、小米手表 6 同台发布。搭载 1/2.75 英寸大底传感器，支持 4K 全场景录制与运动防抖，加入精准眼动追踪，定位"主动式随身 AI 设备"，主打第一人称 Vlog 与所见即所得的 AI 问答。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-07 官宣（12-10 19:00 发布）</span>
+        <span><span class="k">来源</span><span class="src">小米智能生态，转引自 IT 之家 2026-12-08</span></span>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ 社会 ============ -->
+  <section id="d20261208-soc">
+    <div class="sec-head">
+      <span class="sw" style="background:var(--c-soc)"></span>
+      <h2>社会民生</h2>
+      <span class="cnt">6 条</span>
+    </div>
+
+    <article class="item">
+      <h3>寒潮黄色预警：中东部降温 6—10℃，局地可达 18℃以上</h3>
+      <p class="sum">中央气象台 12 月 7 日 06 时发布，影响时段为 7 日 08 时至 9 日 08 时；同步发布暴雪蓝色、强对流蓝色和大雾黄色预警，浙江南部、福建北部、江西南部局地有 8—10 级雷暴大风或冰雹。交通部门针对雨雪、强对流、降温叠加影响部署保通保畅。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-07 06:00 发布</span>
+        <span><span class="k">来源</span><span class="src">中央气象台 / 央视网（2026-12-08）</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>云南牟定两名留守儿童被胡蜂蜇亡案一审宣判：养蜂人获刑四年，家属提请抗诉</h3>
+      <p class="sum">法院认定被告李某某行为构成过失致人死亡罪，不构成以危险方法危害公共安全罪。2025 年 6 月，7 岁男童与 2 岁女童在养殖胡蜂林地旁玩耍时遭攻击，全身伤口分别达 300 余处与 700 余处，二人先后身亡。孩子父亲认为量刑畸轻，将向检察机关申请抗诉，并另行提起民事诉讼。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-07 获悉判决</span>
+        <span><span class="k">来源</span><span class="src">澎湃新闻 / 扬子晚报等，转引自腾讯新闻 2026-12-08</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>医保钱包 2.0 全国上线，职工医保个账跨省共济覆盖所有省份</h3>
+      <p class="sum">国家医保局在全国上线医保钱包 2.0 跨省结算功能，个人账户余额可跨省共济给近亲属，用于定点医药机构就医购药和参保缴费，覆盖所有省份、所有统筹地区，使用场景进一步扩大。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-07 上线</span>
+        <span><span class="k">来源</span><span class="src">国家医保局，转引自央视新闻 2026-12-08</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>"中国天眼"付费参观问题通报：停止有偿参观，涉事酒店停业</h3>
+      <p class="sum">针对网民反映"付费入住特定酒店可进入 FAST 基地参观"，中国科学院发布情况通报，责成国家天文台停止有偿参观活动，涉事酒店已停业。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-07 至 12-08</span>
+        <span><span class="k">来源</span><span class="src">中国科学院通报，转引自央视新闻 2026-12-08</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>土耳其北部煤矿爆炸，已致 14 人受伤、3 人重伤</h3>
+      <p class="sum">当地时间 12 月 7 日，巴尔滕省阿马斯拉市一座煤矿发生爆炸，伤者已送医；内政部长奇夫特奇表示井下仍有矿工被困，搜救进行中。<span class="unverified">事故原因未获取到</span>官方尚未正式公布。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-07（当地时间）</span>
+        <span><span class="k">来源</span><span class="src">土耳其内政部，转引自财联社 2026-12-08</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>教育部部署 2027 届高校毕业生就业；基础教育文件明确"每天一节体育课"</h3>
+      <p class="sum">教育部印发通知，要求拓渠道、优服务、强帮困、促适配；中办、国办印发《关于深入推进基础教育高质量发展的意见》，明确中小学生每天一节体育课、综合体育活动不低于 2 小时，有序推进小班化教学、增加普通高中学位供给、稳慎推进人工智能应用。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-07 至 12-08</span>
+        <span><span class="k">来源</span><span class="src">教育部 / 中国政府网，转引自央视网、央广网 2026-12-08</span></span>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ 国际 ============ -->
+  <section id="d20261208-intl">
+    <div class="sec-head">
+      <span class="sw" style="background:var(--c-intl)"></span>
+      <h2>国际局势</h2>
+      <span class="cnt">6 条</span>
+    </div>
+
+    <article class="item">
+      <h3>巴基斯坦雷科迪克铜金矿遭恐袭，巴方指印度情报机构参与</h3>
+      <p class="sum">12 月 5 日凌晨，俾路支省贾盖地区雷科迪克铜金矿项目营地被武装分子闯入，安全部队随后营救并击毙 7 名袭击者，但造成 8 人死亡（另有报道称 9 死），其中 3 人为外国公民。俾路支分离武装宣称负责。巴方指责印度情报机构参与，印方称指控"毫无根据"。该矿位于全球最大未开发铜金矿带，被视为国家级战略项目。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-05 凌晨（12-07 外交部回应）</span>
+        <span><span class="k">来源</span><span class="src">环球网 / 美联社，转引自腾讯新闻 2026-12-08</span></span>
+        <span><span class="k">注</span>死亡人数各源口径不一（8 / 9 人）</span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>泽连斯基访英：英国将交付"风暴阴影"导弹，称无法判断特朗普是否"朋友"</h3>
+      <p class="sum">12 月 7 日泽连斯基到访唐宁街，与英国首相伯纳姆会晤，确认新一批"风暴阴影"导弹下月起运；他呼吁美国停止在俄乌之间"平衡外交"，称"美国必须做出决定，改变对普京的态度"。被问及特朗普是否为朋友时称"我不确定"。俄方回应称其言论表明"不愿走和平解决道路"。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-07（当地时间）</span>
+        <span><span class="k">来源</span><span class="src">路透社，转引自中国新闻网 / 腾讯新闻 2026-12-08</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>霍尔木兹海峡 3 艘油轮触雷，美军 F-16 坠毁改口为"友军误击"</h3>
+      <p class="sum">伊朗革命卫队海军 12 月 7 日声明称，3 艘"违规"油轮在霍尔木兹海峡触雷爆炸起火（东部 1 艘、阿曼盖奈姆岛以西 2 艘），称其关闭定位、走"未授权航线"。美军中央司令部 12 月 6 日改口称，12 月 4 日坠毁的 F-16 系被另一架美军机"错误瞄准"，飞行员弹射获救。伊朗外长称局势"随时可能失控"，但"从未离开谈判桌"。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-07 声明 · 12-04 坠机</span>
+        <span><span class="k">来源</span><span class="src">伊朗革命卫队 / 美军中央司令部，转引自东方财富财富号、金十数据 2026-12-08</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>纽约华人厨师梁杰财遇袭身亡案发酵，法官庭审言论引众怒</h3>
+      <p class="sum">梁杰财在纽约地铁遭多名未成年人围殴后不治身亡，庭审中法官对 17 岁主嫌的安抚性言论引发当地华人社区强烈不满与游行。特朗普批准为其家属发放签证赴美处理后事，其家属募款已超 370 万美元。外交部及中国驻纽约总领馆已就此发声，要求美方采取切实措施防止歧视性暴力。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-07 至 12-08 持续发酵</span>
+        <span><span class="k">来源</span><span class="src">央视新闻、中国驻纽约总领馆，转引自腾讯新闻 2026-12-08</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>欧洲议会委员会投票支持德科斯出任欧洲央行行长</h3>
+      <p class="sum">欧洲议会经济与货币事务委员会以 41 票赞成、1 票反对、4 票弃权，支持欧盟理事会关于任命现任国际清算银行总经理、西班牙央行前行长巴勃罗·埃尔南德斯·德科斯的提议，该提议将提交欧洲议会 12 月全体会议表决。德科斯在听证会上表示已准备好在必要时果断行动、将通胀恢复至 2%。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-07（当地时间）</span>
+        <span><span class="k">来源</span><span class="src">欧洲议会声明，转引自陆家嘴财经早餐 2026-12-08</span></span>
+      </div>
+    </article>
+
+    <article class="item">
+      <h3>马来西亚重启 MH370 残骸深海搜索，累计搜寻 60 天</h3>
+      <p class="sum">马来西亚交通部 12 月 7 日发布消息，政府已于 12 月 6 日重启对 MH370 航班残骸的深海搜索，以间歇方式进行，累计搜寻时长 60 天。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-06 重启 · 12-07 公布</span>
+        <span><span class="k">来源</span><span class="src">马来西亚交通部，转引自深圳新闻网 2026-12-08</span></span>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ 热搜 ============ -->
+  <section id="d20261208-hot">
+    <div class="sec-head">
+      <span class="sw" style="background:var(--c-hot)"></span>
+      <h2>热搜话题</h2>
+      <span class="cnt">采集于 2026-12-08 04:03—06:31</span>
+    </div>
+    <p style="font-size:12.5px;color:var(--ink-3);margin:10px 0 0;">
+      以下为第三方热榜聚合站抓取的各平台榜单快照，热度值与排序随平台实时变动，仅作舆论温度参考，不等同于事实认定。
+    </p>
+    <div class="hot-grid">
+      <div class="hot"><span class="rk top">1</span><span class="txt">建议大家要多交"低熵体"朋友（108 万热度）</span><span class="plat">微博</span></div>
+      <div class="hot"><span class="rk top">1</span><span class="txt">中央定调 2027 年经济释放重要信号</span><span class="plat">百度</span></div>
+      <div class="hot"><span class="rk top">1</span><span class="txt">外交部强烈谴责巴基斯坦恐袭事件（1201 万）</span><span class="plat">抖音</span></div>
+      <div class="hot"><span class="rk">2</span><span class="txt">今年是暖冬：前冬冷、后冬暖</span><span class="plat">微博</span></div>
+      <div class="hot"><span class="rk">2</span><span class="txt">俄中将在中国武器展区驻足 40 分钟</span><span class="plat">百度</span></div>
+      <div class="hot"><span class="rk">2</span><span class="txt">第十六届中国航展（1165 万）</span><span class="plat">抖音</span></div>
+      <div class="hot"><span class="rk">3</span><span class="txt">神舟二十三号返回全记录（回顾话题，实际返回 11-30）</span><span class="plat">微博 / 抖音</span></div>
+      <div class="hot"><span class="rk">3</span><span class="txt">多地迎"雪假"，学生怎么过</span><span class="plat">百度</span></div>
+      <div class="hot"><span class="rk">4</span><span class="txt">又一亚裔乘客纽约地铁遇袭，民众奔逃</span><span class="plat">百度</span></div>
+      <div class="hot"><span class="rk">5</span><span class="txt">巴基斯坦航天员顺利出舱（1211 万）</span><span class="plat">抖音</span></div>
+      <div class="hot"><span class="rk">6</span><span class="txt">航展现场惊现"齐天大圣"机器兵</span><span class="plat">百度</span></div>
+      <div class="hot"><span class="rk">7</span><span class="txt">金正恩将访华<span class="unverified">未获取到权威来源确认</span></span><span class="plat">抖音 / 微博</span></div>
+      <div class="hot"><span class="rk">8</span><span class="txt">A 股"定心丸"来了（政治局会议稳市表述）</span><span class="plat">微博</span></div>
+      <div class="hot"><span class="rk">9</span><span class="txt">05 后女大学生"反向代购"月入 6 万多</span><span class="plat">微博</span></div>
+      <div class="hot"><span class="rk">10</span><span class="txt">小米、海信、海尔回应电视仍有开机广告</span><span class="plat">微博</span></div>
+      <div class="hot"><span class="rk">11</span><span class="txt">两名试飞员牺牲前说"再做一遍一二三"</span><span class="plat">微博</span></div>
+      <div class="hot"><span class="rk">12</span><span class="txt">独居老人收到上百个到付包裹，被骗 4 万多</span><span class="plat">知乎 / 微博</span></div>
+      <div class="hot"><span class="rk">13</span><span class="txt">国家数据集团发布严正声明（辟谣冒名诈骗）</span><span class="plat">百度 / 抖音</span></div>
+      <div class="hot"><span class="rk">14</span><span class="txt">34 米人行横道绿灯仅 12 秒，致残疾人过街身亡</span><span class="plat">知乎</span></div>
+      <div class="hot"><span class="rk">15</span><span class="txt">机票价格"大跳水"，深圳出发暴跌 77%</span><span class="plat">腾讯 / 百度</span></div>
+    </div>
+  </section>
+
+  <!-- ============ 趋势 ============ -->
+  <section id="d20261208-trend">
+    <div class="sec-label" style="margin-bottom:14px;">
+      <h2>今日趋势归纳</h2>
+      <span class="en">Takeaways</span>
+      <span class="line"></span>
+    </div>
+    <div class="trend">
+      <p class="intro">把今天散落在各领域的信息放在一起看，可以归结为五条主线：政策在"十五五"开局前完成前置定调，硬科技集体转向"把算力成本打下来"，海外风险偏好因科技股动荡而收缩，安全议题的密度明显升高，民生政策则从"有没有"转向"好不好"。</p>
+      <ol>
+        <li>
+          <h4>政策抢在开局年前定调，稳楼市股市被并列写入</h4>
+          <p>政治局会议把"扩大内需"与"就业优先"提到"突出位置"，财政"更加积极有效"、货币"适度宽松"，并首次在同一段落里并列"完善资本市场稳市机制"与"努力稳住房地产市场"。市场迅速将其读作"定心丸"（微博热搜第 8 位），大消费与地产链昨日逆势走强即是直接反应。政策底先于经济底出现，是明年一季度的基本假设。</p>
+        </li>
+        <li>
+          <h4>国产算力从"单卡追赶"转向"系统级降本"</h4>
+          <p>同一天内出现三个方向的降本信号：阿里云把自研 GPU 超节点扩到 10 万卡、摩尔线程完成 2 万卡单体集群交付、MiniMax 用 SSD 承载 KV 缓存把单 GB 成本砍到 1/176。竞争焦点已从峰值算力转向"每 token 成本"与投入产出效率，这与券商把 2027 年 AI 主线定义为"商业化兑现"的判断一致。</p>
+        </li>
+        <li>
+          <h4>海外科技股动荡外溢，资金转向消费与红利防御</h4>
+          <p>特斯拉终止与 SpaceX 合并、单日跌 10.36%，英伟达因内控缺陷与黄仁勋复职争议四日累跌 16.5%，纳指跌 1.49%、费城半导体跌近 4%。A 股双创指数同步跌超 2%，而白酒、饮料、家电等兼具股息与修复弹性的品种获得资金，说明这不是基本面驱动，而是风险偏好的被动收缩。</p>
+        </li>
+        <li>
+          <h4>"安全"成为跨领域高频词：海外公民、能源通道、数据与供应链</h4>
+          <p>巴基斯坦矿场恐袭（含 3 名外国公民身亡）、霍尔木兹 3 艘油轮触雷、纽约华人厨师遇袭案持续发酵，三条线同时指向海外人员与通道安全；国内侧则是国家数据集团辟谣冒名诈骗、英伟达 GPU 驱动漏洞致韩国云厂商数据中心被攻破。安全议题正从军事外交扩展到企业与个人层面。</p>
+        </li>
+        <li>
+          <h4>民生政策密集落地，重心从"覆盖"转向"体验"</h4>
+          <p>医保钱包 2.0 跨省共济覆盖所有省份、中小学幼儿园 100% 设置护学岗、基础教育文件明确"每天一节体育课"、医院检查检验结果互认项目普遍超 300 项——这一批政策的共同点是补齐"最后一公里"的使用体验，而非单纯扩面。叠加寒潮黄色预警下的保通保畅，民生叙事正在变得更具体。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>关于本简报</strong>　本期覆盖 2026-12-07 至 2026-12-08 上午的公开报道，共 32 条（含速览 5 条、热搜 15 条）。所有条目均标注发生时间与来源名称、发布日期；无法从公开渠道核实的内容，已在条目内以「未获取到」标注，未作推测性补全。</p>
+    <p><strong>口径提示</strong>　① 部分财经数据（成交额、指数点位、外储构成）来自财经媒体对官方数据的转述，最终以人民银行、外汇局、交易所官方发布为准；② 热榜数据由第三方聚合站抓取，各平台排序与热度口径不一，且会实时变动；③ 巴基斯坦矿场袭击死亡人数在不同信源存在 8 人 / 9 人的差异，已并列标注。</p>
+    <p><strong>生成时间</strong>　2026-12-08 08:45（GMT+8）　·　蓝风海</p>
+  </footer>
+      </div>
+    </div>
+</main>
+
+<footer class="sitefoot">
+  <div class="rule"></div>
+  <p>本页是每日简报的归档站。每一期均为当日公开报道的整理，逐条标注发生时间、来源名称与发布日期；相互矛盾的数字并列呈现，无法核实的内容标注「未获取到」，不作推测。</p>
+  <p>指数点位、盘中涨跌等数据为发布时的快照，会随行情变动，以交易所与官方发布为准。热搜榜单为采集时的非实时快照，可能存在更新滞后，已剔除前期话题残留。</p>
+  <p>整理：蓝风海 · 共 3 期 · 最近更新 2026-12-10</p>
+</footer>
+
+<script>
+(function(){
+  var issues = Array.prototype.slice.call(document.querySelectorAll('.issue'));
+  if(!issues.length) return;
+  issues.sort(function(a,b){ return b.dataset.date.localeCompare(a.dataset.date); });
+
+  var bar = document.getElementById('tabs');
+  issues.forEach(function(el){
+    var b = document.createElement('button');
+    b.className = 'tab';
+    b.type = 'button';
+    b.setAttribute('role','tab');
+    b.dataset.date = el.dataset.date;
+    b.innerHTML = '<span class="d">' + el.dataset.date.slice(5) + '</span>'
+                + '<span class="w">' + (el.dataset.weekday || '') + '</span>';
+    b.addEventListener('click', function(){ show(el.dataset.date); });
+    bar.appendChild(b);
+  });
+
+  function show(date, silent){
+    var hit = false;
+    issues.forEach(function(el){
+      var on = el.dataset.date === date;
+      el.classList.toggle('on', on);
+      if(on) hit = true;
+    });
+    if(!hit) return show(issues[0].dataset.date, silent);
+    Array.prototype.forEach.call(bar.children, function(b){
+      b.setAttribute('aria-selected', b.dataset.date === date ? 'true' : 'false');
+    });
+    if(!silent){
+      if(history.replaceState) history.replaceState(null, '', '#' + date);
+      else location.hash = date;
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+  }
+
+  var initial = (location.hash || '').replace('#','');
+  show(initial || issues[0].dataset.date, true);
+  window.addEventListener('hashchange', function(){
+    show(location.hash.replace('#',''), true);
+  });
+})();
+</script>
+</body>
+</html>
