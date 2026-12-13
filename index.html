@@ -243,6 +243,22 @@
     .trend{padding:20px 18px 16px;}
     .t5:first-child h3{font-size:16.5px;}
   }
+  /* ---- 编前评论 ---- */
+  .ednote{
+    margin:26px 0 0;padding:19px 22px 20px;
+    background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:4px;box-shadow:var(--shadow);
+  }
+  .ednote-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 9px;}
+  .ednote-h .who{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--accent);}
+  .ednote-h .role{font-size:11.5px;letter-spacing:.06em;color:var(--ink-3);}
+  .ednote-h .line{flex:1;min-width:18px;height:1px;background:var(--line);}
+  .ednote p{margin:0;font-size:14px;line-height:1.88;color:var(--ink-2);}
+  .ednote p b{color:var(--ink);font-weight:700;}
+  @media (max-width:720px){
+    .ednote{padding:16px 17px 17px;margin-top:22px;}
+    .ednote p{font-size:13.5px;}
+  }
   @media print{body{background:#fff;}nav.chips{display:none;}}
 /* ---------- 站点外壳 ---------- */
   .sitebar{
@@ -384,6 +400,16 @@
     <h1>第十三个国家公祭日：10 时举行仪式，南京 17 处丛葬地同步悼念<br>塞尔维亚军工厂爆炸 11 死 1772 伤，20 余名中方员工受伤</h1>
     <p class="dek">收录 12 月 12 日至 12 月 13 日 08:20 的公开报道。每条标注<b>发生时间</b>与<b>来源名称、发布日期</b>；相互矛盾的数字并列呈现，无法核实的内容标注「未获取到」，不作推测。<b>今日周日，A 股、港股休市、人民币中间价不公布</b>，行情条目为 12-11 收盘数据。</p>
   </header>
+
+  <!-- ============ 编前评论 ============ -->
+  <div class="ednote">
+    <div class="ednote-h">
+      <span class="who">蓝风海</span>
+      <span class="role">编前评论</span>
+      <span class="line"></span>
+    </div>
+    <p>今天两条头条摆在一起，有点意思：一条是第十三回国家公祭日，程序年年相同；另一条是塞尔维亚军工厂爆炸，<b>11 死、1772 伤，20 余名中方员工受伤</b>。前者是记住已经发生的事，后者是提醒风险从不提前打招呼。新闻本身解决不了任何问题，它只让人知道自己站在什么位置上——今天这个位置，是记得住过去，也看得见远处。</p>
+  </div>
 
   <!-- ============ 一屏速览 ============ -->
   <div class="glance">
