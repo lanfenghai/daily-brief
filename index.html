@@ -277,6 +277,13 @@
   .tab .w{font-size:9.5px;letter-spacing:.1em;color:var(--ink-3);}
   .tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper);}
   .tab[aria-selected="true"] .w{color:var(--paper);opacity:.62;}
+  #cmtJump{
+    flex:none;font-family:inherit;font-size:12px;letter-spacing:.05em;line-height:1.3;
+    color:#fff;background:var(--accent,#8a5a3b);border:1px solid var(--accent,#8a5a3b);
+    border-radius:3px;padding:7px 13px;cursor:pointer;white-space:nowrap;transition:.15s;
+    box-shadow:0 1px 2px rgba(0,0,0,.12);
+  }
+  #cmtJump:hover{filter:brightness(1.12);}
 
   .issue{display:none;}
   .issue.on{display:block;}
@@ -300,7 +307,52 @@
   }
   @media print{.sitebar{display:none;}.issue{display:block!important;}
     .issue+.issue{break-before:page;}}
-
+.cmt-sec{max-width:1060px;margin:0 auto;padding:0 22px;}
+.cmt-in{border-top:1px solid var(--line-strong,#d8d3ca);margin-top:54px;padding:34px 0 18px;}
+.cmt-h{font-size:16px;font-weight:600;letter-spacing:.05em;margin:0 0 7px;color:var(--ink,#2b2723);}
+.cmt-n{font-size:12px;font-weight:400;color:var(--ink-3,#8c867f);letter-spacing:.02em;margin-left:5px;}
+.cmt-dek{font-size:12.5px;line-height:1.8;color:var(--ink-3,#8c867f);margin:0 0 20px;max-width:56em;}
+.cmt-list{margin:0 0 24px;}
+.cmt-item{padding:13px 0;border-top:1px solid var(--line,#e8e4dc);}
+.cmt-item:first-child{border-top:none;padding-top:2px;}
+.cmt-meta2{display:flex;align-items:baseline;gap:10px;margin-bottom:5px;flex-wrap:wrap;}
+.cmt-nick{font-size:12.5px;font-weight:600;color:var(--ink,#2b2723);letter-spacing:.02em;}
+.cmt-time{font-size:11px;color:var(--ink-3,#8c867f);font-variant-numeric:tabular-nums;}
+.cmt-body{font-size:13.5px;line-height:1.85;color:var(--ink-2,#4a453e);white-space:pre-wrap;word-break:break-word;}
+.cmt-empty{font-size:12.5px;color:var(--ink-3,#8c867f);margin:0;padding:8px 0 14px;}
+.cmt-form{border:1px solid var(--line-strong,#d8d3ca);border-radius:4px;background:var(--card,#fff);padding:13px 14px 11px;position:relative;}
+.cmt-row{display:flex;gap:9px;margin-bottom:9px;}
+.cmt-form input[type=text],.cmt-form textarea{
+  box-sizing:border-box;font-family:inherit;font-size:13px;color:var(--ink,#2b2723);
+  background:color-mix(in srgb,var(--paper,#f7f4ee) 55%,#fff);
+  border:1px solid var(--line-strong,#d8d3ca);border-radius:3px;padding:8px 10px;
+  outline:none;transition:border-color .15s;-webkit-appearance:none;
+}
+.cmt-form input[type=text]:focus,.cmt-form textarea:focus{border-color:var(--ink-3,#8c867f);}
+#cmtNick{flex:0 0 190px;min-width:0;}
+.cmt-form textarea{width:100%;resize:vertical;line-height:1.75;display:block;}
+#cmtSend{
+  flex:none;font-family:inherit;font-size:12.5px;letter-spacing:.05em;
+  background:var(--ink,#2b2723);color:var(--paper,#f7f4ee);border:1px solid var(--ink,#2b2723);
+  border-radius:3px;padding:8px 20px;cursor:pointer;transition:.15s;white-space:nowrap;
+}
+#cmtSend:hover{background:var(--accent,#8a5a3b);border-color:var(--accent,#8a5a3b);}
+#cmtSend:disabled{opacity:.55;cursor:default;}
+.cmt-foot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:8px;min-height:16px;}
+.cmt-msg{font-size:11.5px;color:var(--ink-3,#8c867f);}
+.cmt-msg.err{color:#a8452f;}
+.cmt-msg.ok{color:#4c7c52;}
+.cmt-count{font-size:11px;color:var(--ink-3,#8c867f);font-variant-numeric:tabular-nums;flex:none;}
+.cmt-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;}
+@media (max-width:720px){
+  .cmt-sec{padding:0 16px;}
+  .cmt-row{flex-wrap:wrap;}
+  #cmtNick{flex:1 1 100%;}
+  #cmtSend{flex:1 1 100%;}
+}
+@media (prefers-color-scheme:dark){
+  .cmt-form input[type=text],.cmt-form textarea{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.18);}
+}
 </style>
 </head>
 <body>
@@ -314,7 +366,8 @@
       <span class="sub">DAILY BRIEF</span>
     </div>
     <div id="tabs" role="tablist" aria-label="按期号切换"></div>
-  </div>
+
+    <button type="button" id="cmtJump">✍ 我要评论</button>  </div>
 </div>
 
 <main>
@@ -3577,7 +3630,22 @@
     </div>
 </main>
 
-
+<section class="cmt-sec" id="comments">
+  <div class="cmt-in">
+    <h2 class="cmt-h">读者评论<span class="cmt-n" id="cmtN"></span></h2>
+    <p class="cmt-dek">不用注册、不用登录，填个昵称就能说。评论按期归档，切换日期看到的是那一期的讨论。广告、谩骂、人身攻击一律删除；涉及版权或不实信息请注明依据。</p>
+    <div class="cmt-list" id="cmtList"><p class="cmt-empty">加载中…</p></div>
+    <form class="cmt-form" id="cmtForm" autocomplete="off">
+      <div class="cmt-row">
+        <input id="cmtNick" type="text" maxlength="20" placeholder="昵称（必填，20 字内）">
+        <button type="submit" id="cmtSend">发送</button>
+      </div>
+      <textarea id="cmtBody" maxlength="600" rows="3" placeholder="说两句…（600 字内）"></textarea>
+      <div class="cmt-foot"><span class="cmt-msg" id="cmtMsg"></span><span class="cmt-count" id="cmtCount">0 / 600</span></div>
+      <input type="text" id="cmtHp" class="cmt-hp" tabindex="-1" aria-hidden="true">
+    </form>
+  </div>
+</section>
 <footer class="sitefoot">
   <div class="rule"></div>
   <p>本页是每日简报的归档站。每一期均为当日公开报道的整理，逐条标注发生时间、来源名称与发布日期；相互矛盾的数字并列呈现，无法核实的内容标注「未获取到」，不作推测。</p>
@@ -3657,5 +3725,168 @@
   });
 })();
 </script>
-</body>
+
+<script>
+
+(function(){
+  var API  = "https://oxgtplnuvahkofvvutlg.supabase.co/rest/v1/comments";
+  var KEY  = "sb_publishable_ETlf042XxCOeb465AJQdUw_3VaZTKt5";
+  var COOL = 40000;
+
+  var listEl = document.getElementById("cmtList");
+  var formEl = document.getElementById("cmtForm");
+  var nickEl = document.getElementById("cmtNick");
+  var bodyEl = document.getElementById("cmtBody");
+  var msgEl  = document.getElementById("cmtMsg");
+  var cntEl  = document.getElementById("cmtCount");
+  var numEl  = document.getElementById("cmtN");
+  var sendEl = document.getElementById("cmtSend");
+  var hpEl   = document.getElementById("cmtHp");
+  if(!listEl || !formEl) return;
+
+  var slug = null, busy = false;
+
+  function hdr(extra){
+    var h = { apikey: KEY, Authorization: "Bearer " + KEY };
+    if(extra) for(var k in extra) h[k] = extra[k];
+    return h;
+  }
+  function p2(n){ return n < 10 ? "0" + n : "" + n; }
+  function rel(iso){
+    var t = new Date(iso).getTime();
+    if(isNaN(t)) return "";
+    var d = (Date.now() - t) / 1000;
+    if(d < 0) d = 0;
+    if(d < 60) return "刚刚";
+    if(d < 3600) return Math.floor(d/60) + " 分钟前";
+    if(d < 86400) return Math.floor(d/3600) + " 小时前";
+    if(d < 86400*7) return Math.floor(d/86400) + " 天前";
+    var x = new Date(t);
+    return x.getFullYear() + "-" + p2(x.getMonth()+1) + "-" + p2(x.getDate());
+  }
+  function say(t, k){
+    msgEl.textContent = t || "";
+    msgEl.className = "cmt-msg" + (k ? " " + k : "");
+  }
+  function curSlug(){
+    var on = document.querySelector(".issue.on");
+    return on ? on.dataset.date : null;
+  }
+  function item(r){
+    var d = document.createElement("div"); d.className = "cmt-item";
+    var m = document.createElement("div"); m.className = "cmt-meta2";
+    var n = document.createElement("span"); n.className = "cmt-nick"; n.textContent = r.nick || "匿名";
+    var t = document.createElement("span"); t.className = "cmt-time"; t.textContent = rel(r.created_at);
+    if(r.created_at) t.title = String(r.created_at).replace("T"," ").slice(0,19);
+    m.appendChild(n); m.appendChild(t);
+    var b = document.createElement("div"); b.className = "cmt-body"; b.textContent = r.body || "";
+    d.appendChild(m); d.appendChild(b);
+    return d;
+  }
+  function empty(text){
+    listEl.innerHTML = "";
+    var p = document.createElement("p"); p.className = "cmt-empty"; p.textContent = text;
+    listEl.appendChild(p);
+  }
+  function recount(){
+    var n = listEl.querySelectorAll(".cmt-item").length;
+    numEl.textContent = n ? "（" + n + "）" : "";
+  }
+
+  function load(){
+    var s = curSlug();
+    if(!s || s === slug) return;
+    slug = s;
+    numEl.textContent = "";
+    empty("读取中…");
+    var url = API + "?select=id,nick,body,created_at&slug=eq." + encodeURIComponent(s)
+            + "&hidden=eq.false&order=created_at.asc&limit=300";
+    fetch(url, { headers: hdr(), cache: "no-store" })
+      .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function(rows){
+        if(!rows || !rows.length){ empty("还没有人说话，你可以是第一句。"); return; }
+        listEl.innerHTML = "";
+        var frag = document.createDocumentFragment();
+        rows.forEach(function(r){ frag.appendChild(item(r)); });
+        listEl.appendChild(frag);
+        recount();
+      })
+      .catch(function(e){
+        empty("评论没读出来（" + e.message + "），刷新页面再试。");
+      });
+  }
+
+  function send(ev){
+    ev.preventDefault();
+    if(busy) return;
+    if(hpEl && hpEl.value) return;
+    var nick = (nickEl.value || "").replace(/\s+/g, " ").trim();
+    var body = (bodyEl.value || "").trim();
+    if(!nick){ say("先填个昵称", "err"); nickEl.focus(); return; }
+    if(nick.length > 20){ say("昵称最多 20 字", "err"); return; }
+    if(!body){ say("内容还没写", "err"); bodyEl.focus(); return; }
+    if(body.length > 600){ say("内容超过 600 字", "err"); return; }
+    var last = 0;
+    try{ last = parseInt(localStorage.getItem("cmt:last") || "0", 10) || 0; }catch(e){}
+    if(Date.now() - last < COOL){
+      say("发得有点快，等 " + Math.ceil((COOL - (Date.now() - last)) / 1000) + " 秒再发", "err");
+      return;
+    }
+    busy = true; sendEl.disabled = true; say("发送中…", "");
+    fetch(API, {
+      method: "POST",
+      headers: hdr({ "Content-Type": "application/json", Prefer: "return=representation" }),
+      body: JSON.stringify({ slug: slug, nick: nick, body: body })
+    })
+    .then(function(r){
+      if(r.ok) return r.json();
+      return r.text().then(function(t){ throw new Error(r.status + " " + t.replace(/\s+/g," ").slice(0,100)); });
+    })
+    .then(function(rows){
+      busy = false; sendEl.disabled = false;
+      try{
+        localStorage.setItem("cmt:last", String(Date.now()));
+        localStorage.setItem("cmt:nick", nick);
+      }catch(e){}
+      bodyEl.value = ""; updCount(); say("已发布", "ok");
+      var ph = listEl.querySelector(".cmt-empty");
+      if(ph) ph.remove();
+      if(rows && rows[0]) listEl.appendChild(item(rows[0]));
+      recount();
+    })
+    .catch(function(e){
+      busy = false; sendEl.disabled = false;
+      say("没发出去：" + e.message, "err");
+    });
+  }
+
+  function updCount(){ cntEl.textContent = (bodyEl.value || "").length + " / 600"; }
+
+  formEl.addEventListener("submit", send);
+  bodyEl.addEventListener("input", updCount);
+  try{
+    var sn = localStorage.getItem("cmt:nick");
+    if(sn) nickEl.value = sn;
+  }catch(e){}
+  updCount();
+
+  if(window.MutationObserver){
+    var mo = new MutationObserver(function(){ load(); });
+    Array.prototype.forEach.call(document.querySelectorAll(".issue"), function(el){
+      mo.observe(el, { attributes: true, attributeFilter: ["class"] });
+    });
+  }
+  var bar = document.getElementById("tabs");
+  if(bar) bar.addEventListener("click", function(){ setTimeout(load, 0); });
+  var jump = document.getElementById("cmtJump");
+  if(jump) jump.addEventListener("click", function(){
+    var sec = document.getElementById("comments");
+    if(sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(function(){ if(nickEl) nickEl.focus(); }, 520);
+  });
+  window.addEventListener("hashchange", function(){ setTimeout(load, 0); });
+
+  load();
+})();
+</script></body>
 </html>
