@@ -3581,7 +3581,35 @@
   <p>本页是每日简报的归档站。每一期均为当日公开报道的整理，逐条标注发生时间、来源名称与发布日期；相互矛盾的数字并列呈现，无法核实的内容标注「未获取到」，不作推测。</p>
   <p>指数点位、盘中涨跌等数据为发布时的快照，会随行情变动，以交易所与官方发布为准。热搜榜单为采集时的非实时快照，可能存在更新滞后，已剔除前期话题残留。</p>
   <p>整理：蓝风海 · 共 6 期 · 最近更新 2026-12-13</p>
+  <p id="views" style="margin-top:16px;font-size:12.5px;color:var(--ink-3,#8c867f);display:none;">
+    <span>总访问 <b style="font-weight:600;color:var(--ink-2,#57524b);" id="busuanzi_value_site_pv">—</b> 次</span>
+    <span style="opacity:.35;margin:0 7px;">·</span>
+    <span>访客 <b style="font-weight:600;color:var(--ink-2,#57524b);" id="busuanzi_value_site_uv">—</b> 人</span>
+    <span style="opacity:.55;margin-left:10px;font-size:11.5px;">第三方计数，含重复访问，仅作趋势参考</span>
+  </p>
 </footer>
+
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script>
+(function(){
+  var row = document.getElementById('views');
+  if(!row) return;
+  var tries = 0;
+  var timer = setInterval(function(){
+    tries++;
+    var pvEl = document.getElementById('busuanzi_value_site_pv');
+    var uvEl = document.getElementById('busuanzi_value_site_uv');
+    var pv = parseInt(pvEl ? pvEl.textContent : '', 10);
+    var uv = parseInt(uvEl ? uvEl.textContent : '', 10);
+    if((pv > 0) || (uv > 0)){
+      row.style.display = 'block';
+      clearInterval(timer);
+    } else if(tries > 24){
+      clearInterval(timer);
+    }
+  }, 250);
+})();
+</script>
 
 <script>
 (function(){
