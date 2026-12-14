@@ -406,7 +406,7 @@
     <button type="button" id="cmtJump">✍ 我要评论</button>  </div>
 </div>
 
-<div class="wx" id="wx" data-src="open-meteo">
+<div class="wx" id="wx" data-src="open-meteo" data-day="2026-12-14">
   <div class="wx-in"><span class="wx-city">徐州</span><span class="wx-now">阴 <b>-2°</b></span><span>今天 -4~0°</span><span class="wx-fc">明天 阴 -6~-1°</span><span class="wx-fc">后天 阴 -4~0°</span><span class="wx-at">12-14 08:41 更新</span></div>
 </div>
 
@@ -4542,7 +4542,19 @@
              + ' ' + p2(n.getHours()) + ':' + p2(n.getMinutes()) + ' \u5b9e\u65f6</span>');
       box.innerHTML = out.join('');
     })
-    .catch(function(){ clearTimeout(to); });
+    .catch(function(){
+      clearTimeout(to);
+      // 拉不到新数据时，若页面上那组还是旧日期的，别让它顶着「今天」误导人
+      var d = el.getAttribute('data-day');
+      if(!d) return;
+      var n = new Date();
+      var today = n.getFullYear() + '-' + p2(n.getMonth() + 1) + '-' + p2(n.getDate());
+      if(d !== today){
+        box.innerHTML = '<span class="wx-city">\u5f90\u5dde</span>'
+          + '<span class="wx-na">\u5929\u6c14\u6570\u636e\u505c\u5728 '
+          + d.slice(5) + '\uff0c\u5237\u65b0\u9875\u9762\u53ef\u66f4\u65b0</span>';
+      }
+    });
 })();
 </script>
 </body>
