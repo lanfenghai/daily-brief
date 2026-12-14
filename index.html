@@ -369,6 +369,26 @@
 @media (prefers-color-scheme:dark){
   .cmt-form input[type=text],.cmt-form textarea{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.18);}
 }
+/* ---------- 徐州天气条 ---------- */
+  .wx{
+    border-bottom:1px solid var(--line,#e8e4dc);
+    background:color-mix(in srgb,var(--card,#fff) 55%,transparent);
+  }
+  .wx-in{
+    max-width:1060px;margin:0 auto;padding:8px 22px;
+    display:flex;align-items:baseline;gap:11px;flex-wrap:wrap;
+    font-size:11.5px;line-height:1.7;color:var(--ink-3,#8c867f);letter-spacing:.02em;
+  }
+  .wx-city{font-weight:600;color:var(--ink-2,#57524b);letter-spacing:.12em;flex:none;}
+  .wx-now{color:var(--ink-2,#57524b);flex:none;}
+  .wx-now b{font-weight:600;font-size:13px;font-variant-numeric:tabular-nums;}
+  .wx-fc{color:var(--ink-3,#8c867f);}
+  .wx-na{color:var(--ink-3,#8c867f);}
+  .wx-at{margin-left:auto;font-size:10.5px;opacity:.72;white-space:nowrap;flex:none;}
+  @media (max-width:720px){
+    .wx-in{padding:7px 16px;gap:9px;}
+    .wx-at{margin-left:0;width:100%;}
+  }
 </style>
 </head>
 <body>
@@ -384,6 +404,10 @@
     <div id="tabs" role="tablist" aria-label="按期号切换"></div>
 
     <button type="button" id="cmtJump">✍ 我要评论</button>  </div>
+</div>
+
+<div class="wx" id="wx" data-src="open-meteo">
+  <div class="wx-in"><span class="wx-city">徐州</span><span class="wx-now">阴 <b>-2°</b></span><span>今天 -4~0°</span><span class="wx-fc">明天 阴 -6~-1°</span><span class="wx-fc">后天 阴 -4~0°</span><span class="wx-at">12-14 08:41 更新</span></div>
 </div>
 
 <main>
@@ -4458,5 +4482,68 @@
 
   load();
 })();
-</script></body>
+</script>
+<script>
+(function(){
+  var el = document.getElementById('wx');
+  if(!el) return;
+  var box = el.querySelector('.wx-in');
+  if(!box) return;
+
+  var L = {0:'\u6674',1:'\u5c11\u4e91',2:'\u591a\u4e91',3:'\u9634',
+           45:'\u96fe',48:'\u96fe\u51c7',51:'\u7ec6\u96e8',53:'\u5c0f\u96e8',55:'\u4e2d\u96e8',
+           61:'\u5c0f\u96e8',63:'\u4e2d\u96e8',65:'\u5927\u96e8',
+           66:'\u51bb\u96e8',67:'\u51bb\u96e8',
+           71:'\u5c0f\u96ea',73:'\u4e2d\u96ea',75:'\u5927\u96ea',77:'\u96ea\u7c92',
+           80:'\u9635\u96e8',81:'\u5f3a\u9635\u96e8',82:'\u66b4\u96e8',
+           85:'\u9635\u96ea',86:'\u5f3a\u9635\u96ea',
+           95:'\u96f7\u9635\u96e8',96:'\u96f7\u9635\u96e8\u4f34\u51b0\u96f9',99:'\u5f3a\u96f7\u96e8\u4f34\u51b0\u96f9'};
+  var C = ['\u4eca\u5929','\u660e\u5929','\u540e\u5929'];
+  var U = 'https://api.open-meteo.com/v1/forecast?latitude=34.2618&longitude=117.1856'
+        + '&current=temperature_2m,weather_code'
+        + '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max'
+        + '&timezone=Asia%2FShanghai&forecast_days=3';
+
+  function p2(n){ return n < 10 ? '0' + n : '' + n; }
+  function rd(v){ v = parseFloat(v); return isNaN(v) ? null : Math.round(v); }
+
+  var ctl = window.AbortController ? new AbortController() : null;
+  var to = setTimeout(function(){ if(ctl) ctl.abort(); }, 6000);
+
+  fetch(U, { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+    .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function(d){
+      clearTimeout(to);
+      if(!d || !d.current) return;
+      var t = rd(d.current.temperature_2m);
+      var tx = L[d.current.weather_code] || '';
+      var out = ['<span class="wx-city">\u5f90\u5dde</span>'];
+      if(t !== null) out.push('<span class="wx-now">' + tx + ' <b>' + t + '\u00b0</b></span>');
+
+      var dl = d.daily || {}, times = dl.time || [];
+      for(var i = 0; i < times.length && i < 3; i++){
+        var seg = [C[i] || String(times[i]).slice(5)];
+        var ct = L[(dl.weather_code || [])[i]];
+        if(i > 0 && ct) seg.push(ct);
+        var lo = rd((dl.temperature_2m_min || [])[i]);
+        var hi = rd((dl.temperature_2m_max || [])[i]);
+        if(lo !== null && hi !== null) seg.push(lo + '~' + hi + '\u00b0');
+        if(i === 0){
+          var pp = rd((dl.precipitation_probability_max || [])[i]);
+          if(pp !== null && pp >= 20) seg.push('\u964d\u6c34 ' + pp + '%');
+          out.push('<span>' + seg.join(' ') + '</span>');
+        }else{
+          out.push('<span class="wx-fc">' + seg.join(' ') + '</span>');
+        }
+      }
+
+      var n = new Date();
+      out.push('<span class="wx-at">' + p2(n.getMonth() + 1) + '-' + p2(n.getDate())
+             + ' ' + p2(n.getHours()) + ':' + p2(n.getMinutes()) + ' \u5b9e\u65f6</span>');
+      box.innerHTML = out.join('');
+    })
+    .catch(function(){ clearTimeout(to); });
+})();
+</script>
+</body>
 </html>
