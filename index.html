@@ -48,38 +48,49 @@
   }
   /* ---- 修订标记：本版新增（蓝）/ 订正（琥珀） ---- */
   .revision{
-    margin:22px 0 0;padding:14px 17px 15px;
-    background:var(--card);border:1px solid var(--line);border-left:3px solid var(--c-upd);
+    margin:22px 0 0;padding:15px 18px 16px;
+    background:color-mix(in srgb,var(--c-upd) 10%,var(--card));
+    border:1px solid color-mix(in srgb,var(--c-upd) 36%,var(--line));
+    border-left:5px solid var(--c-upd);
     border-radius:4px;box-shadow:var(--shadow);
   }
-  .rev-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 8px;}
-  .rev-head .t{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--c-upd);}
+  .rev-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 9px;}
+  .rev-head .t{
+    font-size:11.5px;font-weight:700;letter-spacing:.12em;color:#fff;
+    background:var(--c-upd);padding:2px 8px;border-radius:3px;
+  }
   .rev-head .tm{font-size:11.5px;color:var(--ink-3);letter-spacing:.02em;}
   .rev-list{margin:0;padding-left:17px;font-size:13px;color:var(--ink-2);line-height:1.72;}
   .rev-list li{margin:3px 0;}
   .rev-list b{color:var(--ink);font-weight:700;}
   .rev-tag{
-    display:inline-block;font-size:10.5px;font-weight:700;line-height:1.5;letter-spacing:.03em;
-    padding:1px 6px;border-radius:3px;margin-right:6px;vertical-align:1px;white-space:nowrap;
+    display:inline-block;font-size:10.5px;font-weight:700;line-height:1.55;letter-spacing:.03em;
+    padding:1px 7px;border-radius:3px;margin-right:6px;vertical-align:1px;white-space:nowrap;color:#fff;
   }
-  .rev-tag.new{background:color-mix(in srgb,var(--c-new) 14%,transparent);color:var(--c-new);}
-  .rev-tag.upd{background:color-mix(in srgb,var(--c-upd) 15%,transparent);color:var(--c-upd);}
-  /* 条目级：左侧色条 + 角标 */
-  article.item.added{border-left:3px solid var(--c-new);padding-left:13px;}
-  article.item.revised{border-left:3px solid var(--c-upd);padding-left:13px;}
+  .rev-tag.new{background:var(--c-new);}
+  .rev-tag.upd{background:var(--c-upd);}
+  /* 条目级：左侧色条 + 底色 + 角标 */
+  article.item.added{
+    border-left:4px solid var(--c-new);padding-left:13px;
+    background:color-mix(in srgb,var(--c-new) 6%,transparent);
+  }
+  article.item.revised{
+    border-left:4px solid var(--c-upd);padding-left:13px;
+    background:color-mix(in srgb,var(--c-upd) 6%,transparent);
+  }
   .item-flag{
-    display:inline-block;font-size:10.5px;font-weight:700;line-height:1.5;letter-spacing:.03em;
-    padding:1px 6px;border-radius:3px;margin-right:7px;vertical-align:2px;white-space:nowrap;
+    display:inline-block;font-size:10.5px;font-weight:700;line-height:1.55;letter-spacing:.03em;
+    padding:1px 7px;border-radius:3px;margin-right:7px;vertical-align:2px;white-space:nowrap;color:#fff;
   }
-  .item-flag.new{background:color-mix(in srgb,var(--c-new) 14%,transparent);color:var(--c-new);}
-  .item-flag.upd{background:color-mix(in srgb,var(--c-upd) 15%,transparent);color:var(--c-upd);}
-  .t5.added{border-left:3px solid var(--c-new);}
-  .t5.revised{border-left:3px solid var(--c-upd);}
+  .item-flag.new{background:var(--c-new);}
+  .item-flag.upd{background:var(--c-upd);}
+  .t5.added{border-left:4px solid var(--c-new);background:color-mix(in srgb,var(--c-new) 9%,var(--card));}
+  .t5.revised{border-left:4px solid var(--c-upd);background:color-mix(in srgb,var(--c-upd) 9%,var(--card));}
   /* 数值对照 */
   del.old{color:var(--ink-3);text-decoration:line-through;text-decoration-thickness:1px;}
   ins.new{
-    color:var(--c-upd);font-weight:700;text-decoration:none;padding:0 1px;
-    border-bottom:1.5px solid color-mix(in srgb,var(--c-upd) 42%,transparent);
+    color:var(--c-upd);font-weight:700;text-decoration:none;padding:0 2px;
+    border-bottom:2px solid var(--c-upd);border-radius:2px;
   }
   @media print{.revision{border-left-color:var(--ink-3);}}
   *{box-sizing:border-box;}
@@ -412,26 +423,33 @@
 
 <main>
     <!-- ===== 2026-12-14 星期一 ===== -->
-    <div class="issue" data-date="2026-12-14" data-weekday="星期一" data-title="甘肃会宁 5.8 级地震：凌晨 5 时 13 分，已有人遇难、数名被困者获救 · 习近平抵迈阿密出席 G20，A 股核心指数样本今日起按新样本运行">
+    <div class="issue" data-date="2026-12-14" data-weekday="星期一" data-title="甘肃会宁 5.8 级地震：&lt;span style=&quot;color:var(--c-upd);&quot;&gt;已致 61 人遇难、121 人受伤&lt;/span&gt;，搜救基本结束、响应升至二级 · 习近平抵迈阿密出席 G20，A 股核心指数样本今日起按新样本运行">
       <div class="wrapmax">
 <header class="masthead">
     <div class="kicker">
       <span>2026年12月14日</span><span class="dot"></span>
       <span>星期一</span><span class="dot"></span>
       <span>今日热点简报 · 第 07 期</span><span class="dot"></span>
-      <span>16:00 版 · 收盘修订</span>
+      <span>16:10 版 · 收盘与灾情修订</span>
     </div>
-    <h1>甘肃会宁 5.8 级地震：凌晨 5 时 13 分，已有人遇难、数名被困者获救<br>习近平抵迈阿密出席 G20，A 股核心指数样本今日起按新样本运行</h1>
-    <p class="dek">收录 12 月 13 日至 12 月 14 日 16:00 的公开报道。每条标注<b>发生时间</b>与<b>来源名称、发布日期</b>；相互矛盾的数字并列呈现，无法核实的内容标注「未获取到」，不作推测。<b>今日周一，A 股正常交易</b>；本篇截稿时（16:00）已收盘，行情条目为 12-14 收盘数据。</p>
+    <h1>甘肃会宁 5.8 级地震：<span style="color:var(--c-upd);">已致 61 人遇难、121 人受伤</span>，搜救基本结束、响应升至二级<br>习近平抵迈阿密出席 G20，A 股核心指数样本今日起按新样本运行</h1>
+    <p class="dek">收录 12 月 13 日至 12 月 14 日 16:10 的公开报道。每条标注<b>发生时间</b>与<b>来源名称、发布日期</b>；相互矛盾的数字并列呈现，无法核实的内容标注「未获取到」，不作推测。<b>今日周一，A 股正常交易</b>；本篇截稿时（16:10）已收盘，行情条目为 12-14 收盘数据；<b>地震伤亡为新华社截至 13 时口径</b>，数字仍在更新。</p>
   </header>
 
   <!-- ============ 本版修订 ============ -->
   <div class="revision">
-    <div class="rev-head"><span class="t">本版修订</span><span class="tm">2026-12-14 16:00 · 相对原 08:30 版</span></div>
+    <div class="rev-head"><span class="t">本版修订</span><span class="tm">2026-12-14 16:10 · 相对原 08:30 版（16:00 收盘版之上再修订）</span></div>
     <ul class="rev-list">
       <li><span class="rev-tag upd">订正</span>财经首条由「12-11 收盘」改为「12-14 收盘」：沪指 <del class="old">3629.10</del> → <ins class="new">3632.59</ins> 点，深证成指 <del class="old">10684.36</del> → <ins class="new">10748.88</ins> 点，创业板指 <del class="old">2316.96</del> → <ins class="new">2322.64</ins> 点；沪深两市成交额 <del class="old">17142.13</del> → <ins class="new">14895.46</ins> 亿元。</li>
       <li><span class="rev-tag new">新增</span>收盘盘面细节：汽车整车、电网设备、电力、中药、机场航运领涨，半导体、旅游酒店、软件开发、银行走低；全市场超 3700 只个股上涨，科创综指报 1524.44 点、跌 0.51%，寒武纪收盘重回 1000 元下方。</li>
       <li><span class="rev-tag upd">订正</span>页首导语与页脚原写「截稿时 08:30 尚未开盘、无今日行情」，改为「截稿时 16:00 已收盘，行情为 12-14 收盘数据」。</li>
+      <li><span class="rev-tag upd">订正</span><b>会宁地震伤亡由「未获取到」补为官方汇总数</b>：截至 14 日 13 时，甘肃 <del class="old">未获取到</del> → <ins class="new">59 人遇难、116 人受伤</ins>；宁夏 <del class="old">未获取到</del> → <ins class="new">2 人遇难、5 人受伤</ins>；合计 61 人遇难、121 人受伤，<b>现场搜救基本结束</b>。页首标题、速览头条、社会首条、编前评论同步更新。</li>
+      <li><span class="rev-tag upd">订正</span>应急响应由「三级（两说并列存疑）」改为「<b>已提升至二级</b>」：国务院抗震救灾指挥部、应急管理部依《国家地震应急预案》将国家地震灾害应急响应由 <del class="old">三级</del> → <ins class="new">二级</ins>；国家防减救灾委、应急管理部同步将国家自然灾害救助响应由 <del class="old">三级</del> → <ins class="new">二级</ins>。</li>
+      <li><span class="rev-tag new">新增</span>财政部、应急管理部紧急拨付 <b>1.4 亿元</b>中央自然灾害救灾资金，重点用于人员搜救、受灾群众转移安置、排危除险与倒损民房修复。</li>
+      <li><span class="rev-tag new">新增</span>我国载人深潜新突破：「深海勇士」号累计下潜达 <b>1000 次</b>，「奋斗者」号 2026 年完成 122 个潜次、平均下潜 5237 米。</li>
+      <li><span class="rev-tag new">新增</span>大渡河双江口水电站<b>全容量投产</b>，为又一重大水电工程投运。</li>
+      <li><span class="rev-tag new">新增</span>以军空袭加沙多地，据报造成<b>至少 9 人死亡</b>。</li>
+      <li><span class="rev-tag new">新增</span>中央明确房地产新定位，广电总台等解读称房地产新模式 2027 年进入「实施年」，全国约 60 个地方已出台实施细则。</li>
     </ul>
   </div>
 
@@ -442,7 +460,7 @@
       <span class="role">编前评论</span>
       <span class="line"></span>
     </div>
-    <p>凌晨 5 时 13 分，甘肃会宁的 5.8 级地震把震区的人从睡里摇醒，到早上已确认有人遇难、数名被困者被抬出来；十四个小时前，专机落在迈阿密，G20 开桌。脚下的事和远处的事挤进同一天，其实是一回事的两端：<b>房子能扛住几级、救援能在几小时内到</b>，和一个国家在世界桌上能拿到什么，最后都落到同一批人的日子里。</p>
+    <p>凌晨 5 时 13 分，甘肃会宁的 5.8 级地震把震区的人从睡里摇醒；到午后，伤亡为 <b>61 人遇难、121 人受伤</b>，现场搜救基本结束，应急响应从三级提到二级。十四个小时前，专机落在迈阿密，G20 开桌。脚下的事和远处的事挤进同一天，其实是一回事的两端：房子能扛住几级、救援能在几小时内到，和一个国家在世界桌上能拿到什么，最后都落到同一批人的日子里。</p>
   </div>
 
   <!-- ============ 一屏速览 ============ -->
@@ -454,15 +472,15 @@
     </div>
     <div class="top5">
 
-      <div class="t5">
+      <div class="t5 revised">
         <div class="num">01</div>
         <div class="body">
-          <span class="tag soc">社会</span>
-          <h3>甘肃白银会宁 5.8 级地震：震源深 10 公里，已致人员遇难，900 人驰援</h3>
-          <p>12 月 14 日 05 时 13 分，甘肃白银市会宁县（北纬 35.79 度、东经 105.38 度）发生 5.8 级地震，震源深度 10 千米。震中距会宁县城 31 公里、距宁夏西吉 37 公里，最近的行政村是平头川镇任家湾村，仅 2 公里。会宁老君坡镇、平头川镇部分房屋墙体开裂或倒塌；宁夏西吉震湖乡红庄村 2 户房屋倒塌、1 人被困，7 时 51 分已救出送医。新华社称<b>地震已造成人员遇难</b>，具体人数仍在排摸。甘肃消防 600 人、132 车、22 犬先期出动，截至 6 时 30 分两总队共派出 900 人。当地刚降大雪，救援冒雪推进。</p>
+          <span class="tag soc">社会</span><span class="item-flag upd">本版订正</span>
+          <h3>甘肃白银会宁 5.8 级地震：已致 61 人遇难、121 人受伤，搜救基本结束，响应升至二级</h3>
+          <p>12 月 14 日 05 时 13 分，甘肃白银市会宁县（北纬 35.79 度、东经 105.38 度）发生 5.8 级地震，震源深度 10 千米。截至 14 日 13 时，<b>甘肃 59 人遇难、116 人受伤；宁夏 2 人遇难、5 人受伤</b>，合计 61 人遇难、121 人受伤，<b>现场搜救基本结束</b>。国务院抗震救灾指挥部、应急管理部依《国家地震应急预案》将国家地震灾害应急响应由三级提升至<b>二级</b>，国家自然灾害救助响应同步升至二级；财政部、应急管理部紧急拨付 <b>1.4 亿元</b>中央自然灾害救灾资金。震中最近的行政村为会宁县平头川镇任家湾村，距震中仅 2 公里；会宁老君坡镇、平头川镇部分房屋墙体开裂或倒塌。当地持续降雪、道路结冰，救援冒雪推进。</p>
           <div class="meta" style="margin-top:9px;">
             <span><span class="k">发生</span>2026-12-14 05:13</span>
-            <span><span class="k">来源</span><span class="src">中国地震台网、新华社、央视新闻、人民网 2026-12-14</span></span>
+            <span><span class="k">来源</span><span class="src">中国地震台网、新华社、应急管理部、央视新闻、中国日报 2026-12-14</span></span>
           </div>
         </div>
       </div>
@@ -601,7 +619,7 @@
     <div class="sec-head">
       <span class="sw" style="background:var(--c-fin)"></span>
       <h2>财经市场</h2>
-      <span class="cnt">8 条</span>
+      <span class="cnt">9 条</span>
     </div>
 
     <article class="item revised">
@@ -676,6 +694,15 @@
       </div>
     </article>
 
+    <article class="item added">
+      <h3><span class="item-flag new">本版新增</span>中央明确房地产新定位：新模式进入「实施年」，约 60 地已出细则</h3>
+      <p class="sum">中央经济工作会议对房地产的表述出现定位变化，明确「<b>构建房地产发展新模式是推动经济转型发展的一项重要举措</b>」，房地产相关内容首次进入新闻稿「推动经济转型发展」章节，而此前 4 年均置于化解重点领域风险等板块。会议重申「推动房地产发展新模式基础制度平稳落地，努力稳住房地产市场」，并提出「坚定不移控增量、分类施策去库存，完善住房需求支持政策，鼓励地方积极探索城市更新可持续发展模式」。据中指研究院监测，截至 12 月 9 日全国已有约 <b>60 个地方</b>出台相关实施细则；业内把 2027 年视为新模式「实施年」，核心是项目公司制、主办银行制、现房销售制在项目上一体化推进。<b>「实施年」为机构与媒体解读口径，官方新闻稿未使用该词</b>；后续落地节奏以各地细则为准。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-14 报道（会议 12-10 至 11）</span>
+        <span><span class="k">来源</span><span class="src">中央经济工作会议新闻稿、中国新闻报、中指研究院 2026-12-14</span><span class="unverified">「实施年」为机构解读</span></span>
+      </div>
+    </article>
+
   </section>
 
   <!-- ============ 科技 ============ -->
@@ -683,7 +710,7 @@
     <div class="sec-head">
       <span class="sw" style="background:var(--c-tech)"></span>
       <h2>科技产业</h2>
-      <span class="cnt">7 条</span>
+      <span class="cnt">9 条</span>
     </div>
 
     <article class="item">
@@ -749,6 +776,24 @@
       </div>
     </article>
 
+    <article class="item added">
+      <h3><span class="item-flag new">本版新增</span>我国载人深潜新突破：「深海勇士」号累计下潜 1000 次</h3>
+      <p class="sum">12 月 14 日，中国科学院重大科技基础设施「载人潜水器与海上作业母船」用户委员会 2026 年度会议在宁波召开，中科院深海科学与工程研究所发布年度运行应用进展。2026 年度，「深海勇士」号完成 <b>113 个潜次</b>，平均下潜深度 2266.6 米、平均水中时间 7 小时 23 分；「奋斗者」号完成 <b>122 个潜次</b>，平均下潜深度 5237 米、平均水中时间 9 小时 45 分。截至目前，「深海勇士」号自 2017 年入海试验以来<b>累计下潜 1000 次</b>，已有 108 家单位、458 名科研人员搭乘开展深海原位观测与海底作业；「奋斗者」号自 2020 年以来累计下潜 575 次，服务 75 家单位、264 名科研人员（含 13 个国家 39 名外籍科研人员）。依托「奋斗者」号，深海所推进「全球深渊探索计划」，组织实施太平洋穿越科考航次，首次开展中国—智利阿塔卡马海沟载人深潜联合科考，5 国 14 名外籍科学家参与下潜。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-14（会议发布）</span>
+        <span><span class="k">来源</span><span class="src">中国科学院深海科学与工程研究所、央视新闻 2026-12-14</span></span>
+      </div>
+    </article>
+
+    <article class="item added">
+      <h3><span class="item-flag new">本版新增</span>大渡河双江口水电站全容量投产</h3>
+      <p class="sum">据央视《正点财经》12 月 14 日报道，大渡河<b>双江口水电站</b>实现全容量投产。全容量投产通常指机组全部并网发电，被视作工程由建设期转入商业运行期的节点。<b>该电站的装机容量、年发电量、总投资及投产机组台数，本稿未从官方渠道获取到</b>，待项目业主或国家能源局通报后补录，不作推算。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-14 报道</span>
+        <span><span class="k">来源</span><span class="src">央视《正点财经》2026-12-14</span><span class="unverified">装机与投资参数未获取到</span></span>
+      </div>
+    </article>
+
   </section>
 
   <!-- ============ 社会 ============ -->
@@ -756,24 +801,33 @@
     <div class="sec-head">
       <span class="sw" style="background:var(--c-soc)"></span>
       <h2>社会民生</h2>
-      <span class="cnt">7 条</span>
+      <span class="cnt">8 条</span>
     </div>
 
-    <article class="item">
-      <h3>甘肃会宁 5.8 级地震：震中 2 公里即村庄，雪后救援，伤亡仍在排摸</h3>
-      <p class="sum">12 月 14 日 05 时 13 分，甘肃白银市会宁县（北纬 35.79 度、东经 105.38 度）发生 5.8 级地震，震源深度 10 千米。按中国地震台网速报目录，<b>震中周边 200 公里内近 5 年发生 3 级以上地震 28 次，本次为最大</b>。震中距会宁县城 31 公里、距宁夏西吉 37 公里、距静宁 44 公里、距兰州 143 公里；最近的行政村为会宁县平头川镇任家湾村，距震中 2 公里，最近的乡镇驻地为老君坡镇，距震中 7 公里。会宁县老君坡镇、平头川镇部分房屋墙体开裂或倒塌；宁夏西吉县震湖乡红庄村 2 户房屋倒塌、1 人被困，西吉县什字街消防救援站 3 车 15 人现场搜救，7 时 51 分被困人员已救出送医。会宁县城市政设施及供气、供热、供水已完成初步排查，暂未发现受损；乡镇自建房受损情况正在全面排摸。<b>新华社称地震已造成人员遇难</b>，遇难与受伤人数截至本稿截稿（08:30）未获取到官方汇总数字。当地刚降过大雪，救援力量冒雪驰援：甘肃消防首批 600 名救援人员、132 辆消防车、22 犬、1.4 万余件套装备出动，截至 6 时 30 分甘肃消防救援总队与机动总队共派出 900 人；宁夏固原集结 13 个消防救援站 32 车 132 人待命。</p>
+    <article class="item revised">
+      <h3><span class="item-flag upd">本版订正</span>甘肃会宁 5.8 级地震：已致 <ins class="new">61</ins> 人遇难、<ins class="new">121</ins> 人受伤，现场搜救基本结束</h3>
+      <p class="sum">12 月 14 日 05 时 13 分，甘肃白银市会宁县（北纬 35.79 度、东经 105.38 度）发生 5.8 级地震，震源深度 10 千米。按中国地震台网速报目录，震中周边 200 公里内近 5 年发生 3 级以上地震 28 次，本次为最大。震中距会宁县城 31 公里、距宁夏西吉 37 公里、距静宁 44 公里、距兰州 143 公里；最近的行政村为会宁县平头川镇任家湾村，距震中 2 公里。伤亡数字一天内多次上修，截至 14 日 13 时，甘肃 <b>59 人遇难、116 人受伤</b>，宁夏 <b>2 人遇难、5 人受伤</b>，合计 <b>61 人遇难、121 人受伤</b>，现场搜救基本结束；会宁县城市政供气、供热、供水初步排查暂未发现受损，乡镇自建房受损情况仍在排摸。救援规模：国家综合性消防救援队伍调派 921 人、202 车、26 犬赴震中，甘肃省消防救援总队调集 1 支重型、7 支轻型地震搜救队，截至 11 时 45 分沿途排查 583 户、房屋 1749 间，疏散 335 人、营救 65 人；甘肃省卫健委调派 42 个救护车组 126 名救援人员、35 名骨科与重症神外等学科专家赴现场，截至 9 时已发现 66 名伤员，省人民医院、省中医院、兰大一院、兰大二院开通绿色通道。国家防减救灾委、应急管理部调拨活动板房、棉帐篷、火炉、棉大衣等 <b>1.4 万余件</b>中央救灾物资支持甘肃、宁夏转移安置；甘肃省委、省政府主要负责同志已抵达震中指挥。当地持续降雪、道路结冰，部分路段塌方，救援通行条件恶劣。</p>
       <div class="meta">
         <span><span class="k">发生时间</span>2026-12-14 05:13</span>
-        <span><span class="k">来源</span><span class="src">中国地震台网、新华社、央视新闻、人民网 2026-12-14</span><span class="unverified">伤亡汇总数字未获取到</span></span>
+        <span><span class="k">来源</span><span class="src">中国地震台网、新华社、应急管理部、央视新闻、中国日报 2026-12-14</span><span class="unverified">伤亡为截至 13 时口径，仍在更新</span></span>
       </div>
     </article>
 
-    <article class="item">
-      <h3>应急响应级别两说并列：中国地震局「三级 / 四级」、甘肃「抗震救灾三级」</h3>
-      <p class="sum">关于本次地震的应急响应，同期报道存在两套表述：新华社、央视新闻部分稿件称「中国地震局启动<b>三级</b>应急响应」，另有多家转载央视新闻的稿件称「中国地震局启动<b>四级</b>应急响应」；甘肃省抗震救灾指挥部启动的是<b>抗震救灾三级应急响应</b>，甘肃省交通运输厅 14 日 5 时 40 分启动公路交通抗震抢险救灾三级应急响应。<b>两套数字并列呈现，未做取舍</b>——地震系统与中国地震局的响应分级是两套不同体系，混用容易误读。甘肃省应急厅正对震中及周边地区调度，省消防总队已派前突小组赴震中及周边乡镇排查。</p>
+    <article class="item revised">
+      <h3><span class="item-flag upd">本版订正</span>应急响应升至二级：国家地震灾害、国家自然灾害救助均由 <del class="old">三级</del> 提升至 <ins class="new">二级</ins></h3>
+      <p class="sum">12 月 14 日，鉴于会宁 5.8 级地震造成重大人员伤亡和财产损失，依据《国家地震应急预案》，国务院抗震救灾指挥部、应急管理部将<b>国家地震灾害应急响应由三级提升至二级</b>；依据《国家自然灾害救助应急预案》，国家防减救灾委、应急管理部将<b>国家自然灾害救助应急响应由三级提升至二级</b>，并已派出救灾工作组赶赴地震灾区。震后初期曾出现分级表述差异：新华社、央视新闻部分稿件称中国地震局启动「三级」应急响应，另有多家转载央视新闻的稿件称「四级」；甘肃省抗震救灾指挥部启动抗震救灾三级响应，甘肃省交通运输厅 14 日 5 时 40 分启动公路交通抗震抢险救灾三级响应、9 时调整为二级。<b>地震系统与抗震救灾指挥部的分级属不同体系，本版以国务院抗震救灾指挥部、应急管理部的最新调整为准</b>，早前表述保留备查。</p>
       <div class="meta">
-        <span><span class="k">发生时间</span>2026-12-14 05:13 后</span>
-        <span><span class="k">来源</span><span class="src">中国地震局、甘肃省抗震救灾指挥部，转引自新华社、央视新闻 2026-12-14</span><span class="unverified">地震局级别存在三级/四级两说</span></span>
+        <span><span class="k">发生时间</span>2026-12-14（震后当日下午）</span>
+        <span><span class="k">来源</span><span class="src">应急管理部、国务院抗震救灾指挥部、中国青年报，转引自新华社、央视新闻 2026-12-14</span><span class="unverified">早前「三级/四级」两说保留备查</span></span>
+      </div>
+    </article>
+
+    <article class="item added">
+      <h3><span class="item-flag new">本版新增</span>财政部、应急管理部紧急拨付 1.4 亿元中央救灾资金</h3>
+      <p class="sum">12 月 14 日，财政部、应急管理部紧急拨付 <b>1.4 亿元</b>中央自然灾害救灾资金，支持甘肃、宁夏开展地震应急抢险救援和受灾群众救助工作，重点用于人员搜救、受灾群众转移安置、排危除险等应急处置以及倒损民房修复，最大限度减少灾害损失和人员伤亡。同日，国家防减救灾委、应急管理部已向灾区调拨活动板房、棉帐篷、火炉、棉大衣等 <b>1.4 万余件</b>中央救灾物资。资金总量之外的省级配套与两省分配额度，本稿未获取到。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-14</span>
+        <span><span class="k">来源</span><span class="src">财政部、应急管理部，转引自新华社 2026-12-14</span><span class="unverified">两省分配额度未获取到</span></span>
       </div>
     </article>
 
@@ -829,7 +883,7 @@
     <div class="sec-head">
       <span class="sw" style="background:var(--c-intl)"></span>
       <h2>国际局势</h2>
-      <span class="cnt">7 条</span>
+      <span class="cnt">8 条</span>
     </div>
 
     <article class="item">
@@ -895,6 +949,15 @@
       </div>
     </article>
 
+    <article class="item added">
+      <h3><span class="item-flag new">本版新增</span>以军空袭加沙多地，据报造成至少 9 人死亡</h3>
+      <p class="sum">据央视《正点财经》12 月 14 日报道，以军空袭加沙地带多地，造成<b>至少 9 人死亡</b>。此前 12 月 13 日，以军已在加沙中部代尔拜拉赫及南部汗尤尼斯马瓦西地区实施枪击和炮击，造成多名巴勒斯坦人伤亡，死者中含一名女童；八国外长发表联合声明强烈谴责以色列对加沙的连续袭击，呼吁立即停止袭击。<b>本轮空袭的具体地点、死者身份以及加沙卫生部门的最新累计伤亡数字，本稿未获取到</b>，仅据央视转述的「至少 9 人」单一口径呈现。</p>
+      <div class="meta">
+        <span><span class="k">发生时间</span>2026-12-14（当地时间）</span>
+        <span><span class="k">来源</span><span class="src">央视《正点财经》2026-12-14</span><span class="unverified">地点与累计伤亡未获取到</span></span>
+      </div>
+    </article>
+
   </section>
 
   <!-- ============ 热搜 ============ -->
@@ -935,7 +998,7 @@
       <ol>
         <li>
           <h4>地震：5.8 级不算大，但三个不利条件同时在场</h4>
-          <p>震级 5.8、震源深度 10 公里，属浅源中强震，能量释放集中在地表。真正放大风险的是三个叠加项：<b>一是震中 2 公里就是行政村</b>（平头川镇任家湾村），最近的镇驻地仅 7 公里，几乎没有缓冲距离；<b>二是当地刚降过大雪</b>，道路、通信与电力本就承压，救援车辆与大型机械进场速度会被拖慢，受灾群众露天安置的失温风险也高于常温季；<b>三是农村自建房</b>——会宁县城建筑「尚好」，受损集中在乡镇自建房，这类房屋普遍缺少抗震构造柱与圈梁，是历次震害中倒塌率最高的类型。5.8 级在东部城市可能只是「家具移位」，在西北农村却足以致人遇难。接下来的关键不是震级，而是三件事：余震序列、受损房屋的排查速度、以及是否会出现次生地质灾害（黄土地区震后遇雪融易发生滑坡）。</p>
+          <p>震级 5.8、震源深度 10 公里，属浅源中强震，能量释放集中在地表。真正放大风险的是三个叠加项：<b>一是震中 2 公里就是行政村</b>（平头川镇任家湾村），最近的镇驻地仅 7 公里，几乎没有缓冲距离；<b>二是当地刚降过大雪</b>，道路、通信与电力本就承压，救援车辆与大型机械进场速度会被拖慢，受灾群众露天安置的失温风险也高于常温季；<b>三是农村自建房</b>——会宁县城建筑「尚好」，受损集中在乡镇自建房，这类房屋普遍缺少抗震构造柱与圈梁，是历次震害中倒塌率最高的类型。5.8 级在东部城市可能只是「家具移位」，在西北农村却足以致人遇难。<b>截至 13 时，伤亡已升至 61 人遇难、121 人受伤，国家地震灾害应急响应提升至二级</b>——上面三个不利条件不是假设，全部兑现了。接下来的关键不是震级，而是三件事：余震序列、受损房屋的排查速度、以及是否会出现次生地质灾害（黄土地区震后遇雪融易发生滑坡）。</p>
         </li>
         <li>
           <h4>指数换血与「稳市机制」：制度化的两层，落点不同</h4>
@@ -958,9 +1021,9 @@
   </section>
 
   <footer>
-    <p><strong>本期收录</strong>：时政 6 条、财经 8 条、科技 7 条、社会 7 条、国际 7 条，热搜 14 条，合计 35 条。覆盖 2026-12-13 至 2026-12-14 16:00。<strong>今日周一，A 股正常交易</strong>；本篇截稿时 16:00 已收盘，财经首条为 12-14 收盘数据。</p>
-    <p><strong>口径说明</strong>：① 会宁地震的遇难与受伤人数，截至 08:30 未获取到官方汇总数字；新华社称「已造成人员遇难」，具体人数待官方通报，本稿不作估算。② 应急响应级别存在两套表述并列：中国地震局「三级」（新华社、央视部分稿件）与「四级」（多家转载央视新闻稿件），甘肃省抗震救灾指挥部与省交通运输厅均为「三级」；地震系统与抗震救灾指挥部的分级属不同体系，未做取舍。③ 救援人数存在时点差异：甘肃消防首批 600 人（6:58 更新），截至 6:30 两总队共 900 人（人民网），均为不同时点口径。④ 全国发展和改革工作会议日期两说并存：「12-10 至 11」（腾讯新闻要闻速览）与「12-12 至 13」（人民日报），并列呈现。⑤ 塞尔维亚爆炸死亡人数按时间序列为 11 人（12-12 15 时）→ 13 人（12-13 上午发现两具遗体）→ 14 人（12-13 晚，新增遇难者为印尼公民）；伤者口径为「1772 人就医」（塞政府 12-12）与「1700 余人受伤」（12-13 官方通报），并列未取舍；中方人员为「20 余名员工受伤、无人死亡」（使馆口径），「14 名中国公民留院治疗」为受伤者中的留院部分。⑥ GPT-6.3 Astra 的基准成绩与成本数字均为 OpenAI 及第三方评测机构口径，未见独立复现；「持久模式 24 小时」为官方描述。⑦ 昇腾「功能基本对标 CUDA」为华为在大会上的厂商口径，无第三方基准。⑧ 华山大模型「健康管理预测准确率超 90%」为厂商披露，未经独立验证。⑨ 美国收紧量子与先进芯片出口管制，本稿仅采用外媒汇总表述，未获取到官方文件原文、清单与生效日期。⑩ 加拿大与印度 CEPA 的签署时间表、降税清单未获取到。⑪ 加沙八国外长联合声明的签署国名单与全文措辞未获取到，仅据央视新闻转述。⑫ 哥伦比亚无人机袭击的实施方、地点、机型未获取到。⑬ 中科院两名院士简历撤下原因，官方未说明。⑭ 热搜为 12-14 00:58（微博）与 04:03（全网聚合）快照，非实时终榜；聚合站残留的「巴基斯坦航天员顺利出舱」「神 23 载人飞行任务取得圆满成功」为 11-30 事件，已剔除不计入今日新闻；「山东地震」对应 12-13 22:17 济宁邹城 3.3 级，热度显著高于震级。⑮ 12-24 成品油调价幅度（92 号或跌 0.14 元/升）为机构测算，非发改委公布值。⑯ 下周英、欧、日央行加息为市场预期，非已公布的决议。⑰ 12-14 收盘成交额两口径并列：沪深两市合计 14895.46 亿元（沪 7144.33 + 深 7751.13），新华财经口径的沪深京三市 14991 亿元；对应缩量幅度为 2247 亿元（第一财经）与 2257 亿元（新华财经）。</p>
-    <p><strong>生成时间</strong>：2026-12-14 16:00 收盘修订（初版 08:30） · 蓝风海 · 第 07 期</p>
+    <p><strong>本期收录</strong>：时政 6 条、财经 9 条、科技 9 条、社会 8 条、国际 8 条，热搜 14 条，合计 <b>40 条</b>（较 16:00 版<b>新增 5 条</b>、订正 3 条，均已在页首修订摘要与正文标色）。覆盖 2026-12-13 至 2026-12-14 16:10。<strong>今日周一，A 股正常交易</strong>；本篇截稿时 16:10 已收盘，财经首条为 12-14 收盘数据；地震伤亡为新华社截至 13 时口径，数字仍在更新。</p>
+    <p><strong>口径说明</strong>：① 会宁地震伤亡采用<b>新华社截至 12-14 13 时口径</b>：甘肃 59 人遇难、116 人受伤，宁夏 2 人遇难、5 人受伤，合计 61 人遇难、121 人受伤，现场搜救基本结束；13 时后仍可能有更新，以最新官方通报为准，08:30 版标注的「未获取到」已废止。② 应急响应以国务院抗震救灾指挥部、应急管理部的最新调整为准：12-14 国家地震灾害应急响应、国家自然灾害救助应急响应均由三级提升至二级（依据《国家地震应急预案》《国家自然灾害救助应急预案》）；震后初期「中国地震局三级/四级」两说、甘肃省「抗震救灾三级」、省交通运输厅「三级转二级」等表述分属不同体系与不同时点，保留备查。③ 救援人数存在时点差异：甘肃消防首批 600 人（6:58 更新），截至 6:30 两总队共 900 人（人民网），均为不同时点口径。④ 全国发展和改革工作会议日期两说并存：「12-10 至 11」（腾讯新闻要闻速览）与「12-12 至 13」（人民日报），并列呈现。⑤ 塞尔维亚爆炸死亡人数按时间序列为 11 人（12-12 15 时）→ 13 人（12-13 上午发现两具遗体）→ 14 人（12-13 晚，新增遇难者为印尼公民）；伤者口径为「1772 人就医」（塞政府 12-12）与「1700 余人受伤」（12-13 官方通报），并列未取舍；中方人员为「20 余名员工受伤、无人死亡」（使馆口径），「14 名中国公民留院治疗」为受伤者中的留院部分。⑥ GPT-6.3 Astra 的基准成绩与成本数字均为 OpenAI 及第三方评测机构口径，未见独立复现；「持久模式 24 小时」为官方描述。⑦ 昇腾「功能基本对标 CUDA」为华为在大会上的厂商口径，无第三方基准。⑧ 华山大模型「健康管理预测准确率超 90%」为厂商披露，未经独立验证。⑨ 美国收紧量子与先进芯片出口管制，本稿仅采用外媒汇总表述，未获取到官方文件原文、清单与生效日期。⑩ 加拿大与印度 CEPA 的签署时间表、降税清单未获取到。⑪ 加沙八国外长联合声明的签署国名单与全文措辞未获取到，仅据央视新闻转述。⑫ 哥伦比亚无人机袭击的实施方、地点、机型未获取到。⑬ 中科院两名院士简历撤下原因，官方未说明。⑭ 热搜为 12-14 00:58（微博）与 04:03（全网聚合）快照，非实时终榜；聚合站残留的「巴基斯坦航天员顺利出舱」「神 23 载人飞行任务取得圆满成功」为 11-30 事件，已剔除不计入今日新闻；「山东地震」对应 12-13 22:17 济宁邹城 3.3 级，热度显著高于震级。⑮ 12-24 成品油调价幅度（92 号或跌 0.14 元/升）为机构测算，非发改委公布值。⑯ 下周英、欧、日央行加息为市场预期，非已公布的决议。⑰ 12-14 收盘成交额两口径并列：沪深两市合计 14895.46 亿元（沪 7144.33 + 深 7751.13），新华财经口径的沪深京三市 14991 亿元；对应缩量幅度为 2247 亿元（第一财经）与 2257 亿元（新华财经）。⑱ 1.4 亿元中央自然灾害救灾资金为财政部、应急管理部 12-14 拨付，省级配套与甘肃、宁夏两省分配额度未获取到。⑲「深海勇士」号 113 个潜次、「奋斗者」号 122 个潜次及累计下潜 1000 次、575 次为中科院深海所 12-14 会议发布口径。⑳ 大渡河双江口水电站装机容量、年发电量、总投资、投产机组台数均未获取到，仅据央视《正点财经》报道其全容量投产。㉑ 加沙 12-14 空袭「至少 9 人死亡」为央视转述单一口径，具体地点、死者身份与加沙卫生部门累计伤亡数字未获取到。㉒ 房地产新模式「实施年」为机构与媒体解读，中央经济工作会议新闻稿未使用该词；约 60 个地方出台细化为中指研究院截至 12-09 监测数。</p>
+    <p><strong>生成时间</strong>：2026-12-14 16:10 收盘与灾情修订（初版 08:30 / 16:00 收盘版） · 蓝风海 · 第 07 期</p>
   </footer>
       </div>
     </div>
